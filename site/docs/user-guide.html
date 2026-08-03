@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User guide, Metricroot</title><meta name="description" content="User guide for Metricroot.">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml"><link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../style.css"></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="nav wrap">
+  <a class="brand" href="../index.html" aria-label="Metricroot, home">
+    <svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" fill="none" stroke-width="8"><path stroke="currentColor" d="M10 32V19a9 9 0 0 1 9-9h26a9 9 0 0 1 9 9v9M32 10v34"/><path class="tip" d="M54 33v23"/></svg>
+    <span>Metricroot</span>
+  </a>
+  <nav aria-label="Main"><a href="user-guide.html">Guide</a><a class="wide" href="architecture.html">How it works</a><a href="https://github.com/trishsai/metricroot">Source</a></nav>
+</header>
+<div class="doc wrap"><nav aria-label="Documentation"><a href="user-guide.html" aria-current=page>User guide</a><a href="architecture.html">How it works</a><a href="performance.html">Measured sizes</a><a href="packaging.html">Install and build</a></nav><main id="main"><article><h1 id="user-guide">User guide</h1>
+<p>Metricroot compares two versions of one table. It shows which records account for the change in a total. It does not say why the records changed.</p>
+<h2 id="try-the-sample">Try the sample</h2>
+<p>On first launch Metricroot opens a sample: two weekly order exports from Fernhill Supply, a made-up wholesaler. To open it again, use <strong>File</strong>, <strong>Open Sample</strong>, or click <strong>Open the sample instead</strong> on the setup page.</p>
+<p>The sample goes from 45,578.10 to 45,924.40, a change of +346.30. It reads <strong>Read with care</strong>. One order number appears twice in the later file.</p>
+<p>Click <strong>Compare your files</strong> to start your own comparison.</p>
+<h2 id="before-you-start">Before you start</h2>
+<p>You need two files that are versions of the same table, with:</p>
+<ul>
+<li>one column, or a set of columns, that identifies each record, such as an order number</li>
+<li>the number that changed, unless you only want to count records</li>
+</ul>
+<p>Column names can differ between the two files.</p>
+<h2 id="add-your-files">Add your files</h2>
+<ol>
+<li>Click <strong>New comparison</strong>.</li>
+<li>Put the older version in <strong>Earlier file</strong> and the newer one in <strong>Later file</strong>. Drag a file onto the card, or click <strong>Choose file</strong>.</li>
+</ol>
+<p>Each card shows the number of rows and columns, the format and the size. <strong>Show first rows</strong> previews the data. <strong>Replace</strong> picks another file. <strong>Swap files</strong> turns the two around.</p>
+<p>If an Excel workbook has more than one sheet, choose the sheet on its card. Metricroot starts with the first visible sheet. Hidden and filtered rows are included.</p>
+<p>If there are title lines above the column names, Metricroot skips them and says so.</p>
+<h2 id="check-the-column-pairs">Check the column pairs</h2>
+<p>Under <strong>Columns</strong>, each line is a column in the earlier file and its partner in the later file. Check that each pair means the same thing.</p>
+<ul>
+<li>To change a partner, use the list under <strong>Later</strong>. Choose <strong>Not in later file</strong> to leave the column out.</li>
+<li><strong>Matched by likeness. Check this pair.</strong> means the names differ and Metricroot guessed.</li>
+<li>With more than 14 columns, a <strong>Find a column</strong> box appears.</li>
+</ul>
+<p>Columns that exist in only one file are not compared.</p>
+<h2 id="match-on-measure-and-group-by">Match on, Measure and Group by</h2>
+<p>Metricroot ticks what it can work out from the data. Check the ticks.</p>
+<p><strong>Match on</strong> is the key. It says which row in the later file is the same record as a row in the earlier file. Tick more than one column if it takes several, for example country and year. Keys are compared as text, with spaces at the ends removed. Capitals matter, and <code>00123</code> is not the same as <code>123</code>.</p>
+<p><strong>Measure</strong> is the number that changed. Choose <strong>Sum of a column</strong> and tick the column, or choose <strong>Count of records</strong>.</p>
+<p><strong>Group by</strong> picks the categories to break the change into. They also decide what counts as <strong>Moved</strong>.</p>
+<p>A column can be part of the key and also a category. With a key of country and year, you can still group by country. The measure cannot be used as either.</p>
+<p>Give the comparison a <strong>Name</strong>. It starts as the later file's name.</p>
+<h2 id="number-styles">Number styles</h2>
+<p>The <strong>Numbers</strong> list appears when you sum a column.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Detect automatically</strong></td>
+<td>Metricroot looks at the values in each file</td>
+</tr>
+<tr>
+<td><strong>1,234.56</strong></td>
+<td>Comma groups thousands, point marks decimals</td>
+</tr>
+<tr>
+<td><strong>1.234,56</strong></td>
+<td>Point groups thousands, comma marks decimals</td>
+</tr>
+</tbody>
+</table></div>
+<p>Some values can be read two ways, such as <code>1,234</code>. If nothing else settles it, a check says which reading was used.</p>
+<p>Metricroot accepts currency signs and codes, thousands separators, <code>(12.50)</code> and <code>12.50-</code> for negative numbers, and <code>%</code>. A <code>%</code> value is taken as written, so 12% counts as 12. Blanks and words such as <code>NULL</code>, <code>N/A</code> or <code>-</code> count as no value, which adds 0. Anything else that is not a number is reported.</p>
+<h2 id="filters">Filters</h2>
+<p>Filters limit the comparison to some records.</p>
+<ol>
+<li>Under <strong>Filters</strong>, click <strong>Add</strong>.</li>
+<li>Pick a column, a condition and a value.</li>
+<li>Click <strong>Add filter</strong>. Remove a filter with its cross.</li>
+</ol>
+<p>The conditions depend on the column:</p>
+<ul>
+<li>Text: is, is not, is one of, contains, is blank, is not blank</li>
+<li>Numbers: is, is not, is greater than, is at least, is less than, is at most, is one of, is blank, is not blank</li>
+<li>Dates: is, is not, is after, is on or after, is before, is on or before, is blank, is not blank</li>
+</ul>
+<p>For <strong>is one of</strong>, separate values with commas, and leave out thousands separators. If the numbers have decimal commas, separate them with semicolons, such as 12,5; 13,5. Text must match exactly, including capitals, except with <strong>contains</strong>. Write dates as YYYY-MM-DD. With several filters, a record must meet all of them.</p>
+<p>A record that is in both files but meets the filters in only one is shown as <strong>Entered filter</strong> or <strong>Left filter</strong>, not as new or removed.</p>
+<h2 id="before-you-run">Before you run</h2>
+<p>The checks under <strong>Before you run</strong> look at your files with your current choices. Fix what you can, then click <strong>Compare</strong>. If the button is greyed out, the line under it says what is missing.</p>
+<h2 id="read-the-result">Read the result</h2>
+<p>The top of the page shows the earlier total, the later total, the change and the change as a percentage. Below is one sentence that lists the records behind the change.</p>
+<h3 id="the-verdict">The verdict</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Verdict</th>
+<th>When</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Totals reconcile</strong></td>
+<td>No serious check, and every record could be matched one to one</td>
+<td>Use the result. Still read any notes</td>
+</tr>
+<tr>
+<td><strong>Read with care</strong></td>
+<td>A warning check, or records that could not be matched one to one</td>
+<td>Open each warning with <strong>Show rows</strong> and judge its effect</td>
+</tr>
+<tr>
+<td><strong>Do not rely on this</strong></td>
+<td>A serious check, or an unexplained amount larger than the tolerance</td>
+<td>Fix the files or the setup and run again</td>
+</tr>
+</tbody>
+</table></div>
+<p>New and removed records are normal results. They do not lower the verdict.</p>
+<p>With <strong>Do not rely on this</strong>, the page shows <strong>The breakdown is held back</strong>. Click <strong>Show the breakdown anyway</strong> to see it, knowing it may mislead.</p>
+<p>A reconciling total means the parts add up. It does not mean the data is correct.</p>
+<p>Under the verdict, <strong>Unexplained</strong> is the part of the change that no record accounts for. <strong>Show rows</strong> on a check lists the rows behind it. <strong>Show more checks</strong> lists the rest.</p>
+<h3 id="by-kind-of-change">By kind of change</h3>
+<p>This reads as a sum: the earlier total, one line for each kind of change with its number of records and amount, then the later total. Click a line to see its records. Click it again to clear.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Meaning</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>New</strong></td>
+<td>The key is only in the later file</td>
+<td>The later value</td>
+</tr>
+<tr>
+<td><strong>Removed</strong></td>
+<td>The key is only in the earlier file</td>
+<td>Minus the earlier value</td>
+</tr>
+<tr>
+<td><strong>Changed</strong></td>
+<td>In both files, the measure differs</td>
+<td>Later minus earlier</td>
+</tr>
+<tr>
+<td><strong>Moved</strong></td>
+<td>In both files, a <strong>Group by</strong> column differs. The measure may differ too</td>
+<td>Later minus earlier, counted once</td>
+</tr>
+<tr>
+<td><strong>Entered filter</strong></td>
+<td>In both files, only the later version meets the filters</td>
+<td>The later value</td>
+</tr>
+<tr>
+<td><strong>Left filter</strong></td>
+<td>In both files, only the earlier version meets the filters</td>
+<td>Minus the earlier value</td>
+</tr>
+<tr>
+<td><strong>Uncertain</strong></td>
+<td>The key is repeated or blank, or a value is not a number</td>
+<td>Later rows minus earlier rows. An unreadable value counts as 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Records that are the same in every selected way are not listed.</p>
+<p>Rows with a repeated key are never paired. Each row is listed on its own, from both files.</p>
+<h3 id="by-category">By category</h3>
+<p>This shows the change for each value of one <strong>Group by</strong> column. Switch columns with the buttons or list at the top right. Bars to the right add to the total and bars to the left take away. Colours show the kind of change.</p>
+<p>A moved record appears as <strong>Moved out</strong> of its old value and <strong>Moved in</strong> to its new value. Click a name to see its records, or click one part of a bar. An empty value is shown as <strong>(blank)</strong>.</p>
+<p>Up to 40 values are shown, largest change first. The rest are combined in one line, such as "12 others". Click it to see their records together. The CSV export lists every value.</p>
+<h2 id="evidence-rows">Evidence rows</h2>
+<p>The lower part of the window lists the records behind your selection. With nothing selected it is <strong>All changed records</strong>.</p>
+<ul>
+<li>The columns are the key, <strong>Status</strong>, <strong>Effect</strong>, the earlier and later measure, your categories, and the row numbers in each file.</li>
+<li>Click a column heading to sort. Click again to reverse.</li>
+<li><strong>Find a key or category</strong> searches the list. The total of the rows in view is shown next to it.</li>
+<li><strong>Show all changes</strong> clears the selection.</li>
+<li>Drag the top edge of this area to resize it.</li>
+</ul>
+<p>Row numbers match a spreadsheet: the column names are usually row 1. For Parquet, the first record is row 1. In a CSV with line breaks inside quoted values, the number counts records, not lines.</p>
+<h3 id="record-details">Record details</h3>
+<p>Click a row. A panel shows every paired column, earlier and later side by side, with differences highlighted. It also says why the record has its status. Use <strong>Copy row</strong> to copy it for pasting into a spreadsheet, and <strong>Close record</strong> to close the panel.</p>
+<h2 id="export">Export</h2>
+<p>Click <strong>Export</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>What you get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Report</strong></td>
+<td>One HTML file to read or print</td>
+</tr>
+<tr>
+<td><strong>All supporting rows</strong></td>
+<td>A folder with <code>records.csv</code>, <code>summary.csv</code>, <code>categories.csv</code> and <code>manifest.json</code></td>
+</tr>
+<tr>
+<td><strong>Selected rows only</strong></td>
+<td>The same folder, with <code>records.csv</code> limited to your selection</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Save rows</strong> above the table saves the current selection. It does not apply your search.</p>
+<p>The report holds the verdict, checks, reconciliation, categories, settings, file fingerprints and the 200 records with the largest effect. The CSV files hold all of them. A cell that a spreadsheet could run as a formula gets an apostrophe in front.</p>
+<p>Reports and CSV files contain your data. Share them with the same care as the files.</p>
+<h2 id="save-and-run-again">Save and run again</h2>
+<p>Every comparison you run is saved and listed under <strong>Comparisons</strong>. Its menu has <strong>Run on new files</strong>, <strong>Rename</strong> and <strong>Delete</strong>. If it has several runs, choose an earlier one from the list at the top of the result.</p>
+<p>For next week's files:</p>
+<ol>
+<li>Open the comparison and click <strong>Run on new files</strong>.</li>
+<li>Click <strong>Use last later file as earlier</strong>.</li>
+<li>Add the new <strong>Later file</strong>.</li>
+<li>Check the columns and click <strong>Compare</strong>.</li>
+</ol>
+<p>Your columns, measure, categories and filters are kept.</p>
+<h2 id="when-each-export-holds-only-its-own-week">When each export holds only its own week</h2>
+<p>Some systems export only that week's rows. Week 11 and week 12 then share few keys or none. Nearly everything looks <strong>Removed</strong> and <strong>New</strong>. The check reads <strong>No key appears in both files</strong> or <strong>Very few keys appear in both files</strong>, and the verdict is usually <strong>Do not rely on this</strong>.</p>
+<p>That is not a comparison of the same records. Do one of these:</p>
+<ul>
+<li>Export a period that covers both weeks, taken at two different times.</li>
+<li>Export everything, or everything still open, each week.</li>
+<li>If the key column is wrong, choose the right one under <strong>Match on</strong>.</li>
+</ul>
+<p>If the two files are meant to hold different records, the new and removed lists only tell you what is in each file.</p>
+<h2 id="keyboard-shortcuts">Keyboard shortcuts</h2>
+<p>Tab moves through every control, including each bar in the charts. Return opens the records behind it.</p>
+<p>On Windows, use Ctrl where this list says Command.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Keys</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New comparison</td>
+<td>Command+N</td>
+</tr>
+<tr>
+<td>Compare, on the setup page</td>
+<td>Command+Return</td>
+</tr>
+<tr>
+<td>Run on new files</td>
+<td>Command+R</td>
+</tr>
+<tr>
+<td>Export report</td>
+<td>Command+E</td>
+</tr>
+<tr>
+<td>Export all rows</td>
+<td>Command+Shift+E</td>
+</tr>
+<tr>
+<td>Show or hide comparisons</td>
+<td>Command+Option+S</td>
+</tr>
+<tr>
+<td>Find in rows</td>
+<td>Command+F</td>
+</tr>
+<tr>
+<td>Show all changes</td>
+<td>Command+0, or Escape</td>
+</tr>
+<tr>
+<td>Move through rows</td>
+<td>Up, Down</td>
+</tr>
+<tr>
+<td>Move 10 rows</td>
+<td>Page Up, Page Down</td>
+</tr>
+<tr>
+<td>First or last row</td>
+<td>Home, End</td>
+</tr>
+<tr>
+<td>Copy the chosen row</td>
+<td>Command+C</td>
+</tr>
+<tr>
+<td>Close the record, then clear the selection</td>
+<td>Escape</td>
+</tr>
+<tr>
+<td>Clear a search box</td>
+<td>Escape</td>
+</tr>
+<tr>
+<td>Move between kinds of change</td>
+<td>Up, Down, then Return</td>
+</tr>
+<tr>
+<td>Move between category values</td>
+<td>Up, Down, then Return</td>
+</tr>
+<tr>
+<td>Step through the parts of a category bar</td>
+<td>Left, Right</td>
+</tr>
+<tr>
+<td>Change a set of buttons such as Theme</td>
+<td>Left, Right</td>
+</tr>
+<tr>
+<td>Open a saved comparison</td>
+<td>Return</td>
+</tr>
+<tr>
+<td>Delete a saved comparison (not the sample)</td>
+<td>Delete (fn+Delete on most Mac keyboards), then confirm</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="appearance-and-motion">Appearance and motion</h2>
+<p>Click <strong>Appearance</strong> at the bottom of the sidebar.</p>
+<ul>
+<li><strong>Theme</strong>: <strong>System</strong>, <strong>Light</strong> or <strong>Dark</strong>.</li>
+<li><strong>Motion</strong>: <strong>System</strong> follows your computer's reduce motion setting. <strong>Reduced</strong> turns animation off. <strong>Full</strong> keeps it on.</li>
+</ul>
+<p>In a narrow window the sidebar is hidden. Use <strong>View</strong>, <strong>Show Comparisons</strong>.</p>
+<h2 id="where-your-data-is-kept">Where your data is kept</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>System</th>
+<th>Folder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS</td>
+<td><code>~/Library/Application Support/Metricroot</code></td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>%APPDATA%\Metricroot</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>It holds your settings and, for each comparison, a read-only copy of both files, the run records and working databases. Your original files are never changed. The copies take disk space.</p>
+<p>To delete one comparison, choose <strong>Delete</strong> from its menu. This removes its runs and stored copies and cannot be undone.</p>
+<p>To delete everything, quit Metricroot and delete the folder above. On macOS you can also delete <code>~/Library/Caches/Metricroot</code>, which holds interface cache files. Exports you saved elsewhere stay where you put them.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>This is an old-style Excel file (.xls)</strong></td>
+<td>Open it and save as .xlsx or CSV</td>
+</tr>
+<tr>
+<td><strong>This workbook is password protected</strong></td>
+<td>Remove the password, save a copy and use that</td>
+</tr>
+<tr>
+<td><strong>This workbook cannot be opened</strong></td>
+<td>The file is damaged or incomplete. Save it again from Excel</td>
+</tr>
+<tr>
+<td><strong>This is Excel's temporary lock file</strong></td>
+<td>Choose the file without the leading <code>~$</code></td>
+</tr>
+<tr>
+<td>Formulas had no saved value</td>
+<td>Open the workbook in Excel, let it calculate, save it</td>
+</tr>
+<tr>
+<td>Lines could not be read</td>
+<td>Check the delimiter and quote marks, or export again</td>
+</tr>
+<tr>
+<td>Accented letters look wrong</td>
+<td>Save the file as UTF-8</td>
+</tr>
+<tr>
+<td><strong>The files may be the wrong way round</strong></td>
+<td>Click <strong>Swap files</strong> on the setup page</td>
+</tr>
+<tr>
+<td><strong>This looks like a change of unit</strong></td>
+<td>Check whether one file is in cents or thousands</td>
+</tr>
+<tr>
+<td>Many records show as <strong>Moved</strong></td>
+<td>Look for category values that differ in spelling or capitals</td>
+</tr>
+<tr>
+<td>A change you know about is missing</td>
+<td>Tick that column under <strong>Group by</strong>, or choose it as the <strong>Measure</strong></td>
+</tr>
+<tr>
+<td>Excel files take a long time</td>
+<td>Save them as CSV</td>
+</tr>
+<tr>
+<td><strong>Not enough disk space</strong></td>
+<td>Free space, or delete old comparisons</td>
+</tr>
+</tbody>
+</table></div></article></main></div></body></html>

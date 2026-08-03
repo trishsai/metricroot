@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "metricroot"
+dynamic = ["version"]
+description = "Find the records behind a changed number. A local, offline desktop app."
+requires-python = ">=3.12"
+dependencies = [
+    "PySide6-Essentials==6.12.1",
+    "duckdb==2.0.1",
+    "openpyxl==3.1.5",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=9"]
+build = ["pyinstaller==6.22.3"]
+
+[project.gui-scripts]
+metricroot = "metricroot.__main__:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "metricroot.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["metricroot*"]
+namespaces = true
+
+[tool.setuptools.package-data]
+metricroot = ["qml/**/*", "assets/**/*", "sample/**/*"]
+
+[tool.setuptools.exclude-package-data]
+metricroot = ["**/._*", "**/.DS_Store", "**/__pycache__/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-p no:cacheprovider"

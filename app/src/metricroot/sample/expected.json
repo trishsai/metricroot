@@ -1,0 +1,240 @@
+{
+  "earlierRows": 180,
+  "laterRows": 188,
+  "earlierTotal": "45578.10",
+  "laterTotal": "45924.40",
+  "delta": "346.30",
+  "unexplained": "0.00",
+  "verdict": "caution",
+  "classes": {
+    "new": {
+      "count": 17,
+      "effect": "4929.60",
+      "ids": [
+        "FS-10601",
+        "FS-10602",
+        "FS-10603",
+        "FS-10604",
+        "FS-10605",
+        "FS-10606",
+        "FS-10607",
+        "FS-10608",
+        "FS-10609",
+        "FS-10610",
+        "FS-10611",
+        "FS-10612",
+        "FS-10613",
+        "FS-10614",
+        "FS-10615",
+        "FS-10616",
+        "FS-10617"
+      ]
+    },
+    "removed": {
+      "count": 10,
+      "effect": "-4893.70",
+      "ids": [
+        "FS-10427",
+        "FS-10428",
+        "FS-10440",
+        "FS-10477",
+        "FS-10483",
+        "FS-10511",
+        "FS-10527",
+        "FS-10577",
+        "FS-10580",
+        "FS-10582"
+      ]
+    },
+    "changed": {
+      "count": 7,
+      "effect": "153.40",
+      "ids": [
+        "FS-10443",
+        "FS-10450",
+        "FS-10459",
+        "FS-10534",
+        "FS-10544",
+        "FS-10558",
+        "FS-10563"
+      ]
+    },
+    "moved": {
+      "count": 4,
+      "effect": "47.40",
+      "ids": [
+        "FS-10453",
+        "FS-10541",
+        "FS-10542",
+        "FS-10546"
+      ]
+    },
+    "uncertain": {
+      "count": 3,
+      "effect": "109.60",
+      "ids": [
+        "FS-10553"
+      ]
+    },
+    "unchanged": {
+      "count": 158,
+      "effect": "0.00",
+      "ids": []
+    }
+  },
+  "categories": {
+    "product": {
+      "Beeswax candles": {
+        "earlier": "3570.80",
+        "later": "3681.40",
+        "delta": "110.60",
+        "components": {
+          "changed": "-15.80",
+          "new": "126.40"
+        }
+      },
+      "Ceramic planter": {
+        "earlier": "4752.00",
+        "later": "5529.60",
+        "delta": "777.60",
+        "components": {
+          "new": "777.60"
+        }
+      },
+      "Enamel saucepan": {
+        "earlier": "6904.80",
+        "later": "8220.00",
+        "delta": "1315.20",
+        "components": {
+          "changed": "-164.40",
+          "new": "1370.00",
+          "uncertain": "109.60"
+        }
+      },
+      "Glass storage jars": {
+        "earlier": "5538.00",
+        "later": "5708.40",
+        "delta": "170.40",
+        "components": {
+          "new": "397.60",
+          "removed": "-227.20"
+        }
+      },
+      "Linen tea towels": {
+        "earlier": "2125.50",
+        "later": "2535.00",
+        "delta": "409.50",
+        "components": {
+          "changed": "78.00",
+          "new": "390.00",
+          "removed": "-58.50"
+        }
+      },
+      "Oak serving board": {
+        "earlier": "6080.00",
+        "later": "6498.00",
+        "delta": "418.00",
+        "components": {
+          "changed": "-30.00",
+          "new": "832.00",
+          "removed": "-384.00"
+        }
+      },
+      "Stoneware mug set": {
+        "earlier": "6623.00",
+        "later": "7992.00",
+        "delta": "1369.00",
+        "components": {
+          "changed": "333.00",
+          "new": "1036.00"
+        }
+      },
+      "Wool throw": {
+        "earlier": "9984.00",
+        "later": "5760.00",
+        "delta": "-4224.00",
+        "components": {
+          "removed": "-4224.00"
+        }
+      }
+    },
+    "region": {
+      "East": {
+        "earlier": "13270.40",
+        "later": "12633.20",
+        "delta": "-637.20",
+        "components": {
+          "changed": "-289.20",
+          "moved_out": "-576.80",
+          "new": "996.80",
+          "removed": "-768.00"
+        }
+      },
+      "North": {
+        "earlier": "9787.50",
+        "later": "10669.80",
+        "delta": "882.30",
+        "components": {
+          "moved_in": "624.20",
+          "moved_out": "-117.00",
+          "new": "1073.60",
+          "removed": "-698.50"
+        }
+      },
+      "South": {
+        "earlier": "11500.60",
+        "later": "11649.60",
+        "delta": "149.00",
+        "components": {
+          "changed": "442.60",
+          "new": "1424.00",
+          "removed": "-1827.20",
+          "uncertain": "109.60"
+        }
+      },
+      "West": {
+        "earlier": "11019.60",
+        "later": "10971.80",
+        "delta": "-47.80",
+        "components": {
+          "moved_in": "117.00",
+          "new": "1435.20",
+          "removed": "-1600.00"
+        }
+      }
+    },
+    "channel": {
+      "Online": {
+        "earlier": "12102.50",
+        "later": "12176.80",
+        "delta": "74.30",
+        "components": {
+          "changed": "0.00",
+          "new": "2088.00",
+          "removed": "-2013.70"
+        }
+      },
+      "Phone": {
+        "earlier": "4670.00",
+        "later": "4486.00",
+        "delta": "-184.00",
+        "components": {
+          "changed": "78.00",
+          "new": "378.00",
+          "removed": "-640.00"
+        }
+      },
+      "Trade account": {
+        "earlier": "28805.60",
+        "later": "29261.60",
+        "delta": "456.00",
+        "components": {
+          "changed": "122.80",
+          "new": "2463.60",
+          "removed": "-2240.00",
+          "uncertain": "109.60"
+        }
+      }
+    }
+  }
+}

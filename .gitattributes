@@ -1,0 +1,12 @@
+* text=auto
+*.png binary
+*.webp binary
+*.mp4 binary
+*.woff2 binary
+*.ttf binary
+*.icns binary
+*.ico binary
+*.parquet binary
+# The sample and example files carry SHA-256 fingerprints: never rewrite their bytes.
+*.csv -text
+*.json -text

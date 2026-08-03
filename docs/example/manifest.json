@@ -1,0 +1,301 @@
+{
+  "format": 1,
+  "comparisonId": "d03a532e522c",
+  "runId": "491c5482c0d3",
+  "name": "Fernhill Supply (fictional)",
+  "createdAt": "2026-12-25T11:34:08Z",
+  "files": {
+    "earlier": {
+      "fileName": "fernhill-orders-week-11.csv",
+      "sha256": "ff639005e8c226310f5f375f7a2ee17de440ab3298e6ed983081f69b54ae9ba6",
+      "size": 12429,
+      "format": "CSV",
+      "snapshot": "ff639005e8c226310f5f375f7a2ee17de440ab3298e6ed983081f69b54ae9ba6.csv",
+      "encoding": "UTF-8",
+      "delimiter": ",",
+      "sheet": "",
+      "headerRow": 1,
+      "rowCount": 180,
+      "importedAt": "2026-12-25T11:34:03Z",
+      "schema": [
+        {
+          "name": "order_id",
+          "type": "text",
+          "sql": "c0",
+          "source": 0,
+          "native": "none"
+        },
+        {
+          "name": "order_date",
+          "type": "date",
+          "sql": "c1",
+          "source": 1,
+          "native": "none"
+        },
+        {
+          "name": "product",
+          "type": "text",
+          "sql": "c2",
+          "source": 2,
+          "native": "none"
+        },
+        {
+          "name": "region",
+          "type": "text",
+          "sql": "c3",
+          "source": 3,
+          "native": "none"
+        },
+        {
+          "name": "channel",
+          "type": "text",
+          "sql": "c4",
+          "source": 4,
+          "native": "none"
+        },
+        {
+          "name": "units",
+          "type": "integer",
+          "sql": "c5",
+          "source": 5,
+          "native": "none"
+        },
+        {
+          "name": "unit_price",
+          "type": "decimal",
+          "sql": "c6",
+          "source": 6,
+          "native": "none"
+        },
+        {
+          "name": "revenue",
+          "type": "decimal",
+          "sql": "c7",
+          "source": 7,
+          "native": "none"
+        }
+      ]
+    },
+    "later": {
+      "fileName": "fernhill-orders-week-12.csv",
+      "sha256": "cfef8eb7eab1020580d7dec38e7c5a46010045d3ea61236fb1b38a5c81f54891",
+      "size": 13031,
+      "format": "CSV",
+      "snapshot": "cfef8eb7eab1020580d7dec38e7c5a46010045d3ea61236fb1b38a5c81f54891.csv",
+      "encoding": "UTF-8",
+      "delimiter": ",",
+      "sheet": "",
+      "headerRow": 1,
+      "rowCount": 188,
+      "importedAt": "2026-12-25T11:34:05Z",
+      "schema": [
+        {
+          "name": "order_id",
+          "type": "text",
+          "sql": "c0",
+          "source": 0,
+          "native": "none"
+        },
+        {
+          "name": "order_date",
+          "type": "date",
+          "sql": "c1",
+          "source": 1,
+          "native": "none"
+        },
+        {
+          "name": "product",
+          "type": "text",
+          "sql": "c2",
+          "source": 2,
+          "native": "none"
+        },
+        {
+          "name": "sales_region",
+          "type": "text",
+          "sql": "c3",
+          "source": 3,
+          "native": "none"
+        },
+        {
+          "name": "channel",
+          "type": "text",
+          "sql": "c4",
+          "source": 4,
+          "native": "none"
+        },
+        {
+          "name": "units",
+          "type": "integer",
+          "sql": "c5",
+          "source": 5,
+          "native": "none"
+        },
+        {
+          "name": "unit_price",
+          "type": "decimal",
+          "sql": "c6",
+          "source": 6,
+          "native": "none"
+        },
+        {
+          "name": "revenue",
+          "type": "decimal",
+          "sql": "c7",
+          "source": 7,
+          "native": "none"
+        }
+      ]
+    }
+  },
+  "config": {
+    "mapping": [
+      {
+        "earlier": "order_id",
+        "later": "order_id"
+      },
+      {
+        "earlier": "order_date",
+        "later": "order_date"
+      },
+      {
+        "earlier": "product",
+        "later": "product"
+      },
+      {
+        "earlier": "region",
+        "later": "sales_region"
+      },
+      {
+        "earlier": "channel",
+        "later": "channel"
+      },
+      {
+        "earlier": "units",
+        "later": "units"
+      },
+      {
+        "earlier": "unit_price",
+        "later": "unit_price"
+      },
+      {
+        "earlier": "revenue",
+        "later": "revenue"
+      }
+    ],
+    "keys": [
+      "order_id"
+    ],
+    "metric": {
+      "kind": "sum",
+      "column": "revenue"
+    },
+    "categories": [
+      "product",
+      "region",
+      "channel"
+    ],
+    "filters": [],
+    "numberStyle": "auto",
+    "tolerance": "0.000001"
+  },
+  "appVersion": "0.1.0",
+  "engineVersion": "1",
+  "duckdbVersion": "v2.0.1",
+  "totals": {
+    "earlier": "45578.1",
+    "later": "45924.4",
+    "delta": "346.3",
+    "unexplained": "0",
+    "tolerance": "0.000001"
+  },
+  "rows": {
+    "earlier": 180,
+    "later": 188,
+    "earlierInScope": 180,
+    "laterInScope": 188
+  },
+  "affected": 41,
+  "buckets": [
+    {
+      "id": "new",
+      "count": 17,
+      "effect": "4929.6"
+    },
+    {
+      "id": "removed",
+      "count": 10,
+      "effect": "-4893.7"
+    },
+    {
+      "id": "changed",
+      "count": 7,
+      "effect": "153.4"
+    },
+    {
+      "id": "moved",
+      "count": 4,
+      "effect": "47.4"
+    },
+    {
+      "id": "entered_filter",
+      "count": 0,
+      "effect": "0"
+    },
+    {
+      "id": "left_filter",
+      "count": 0,
+      "effect": "0"
+    },
+    {
+      "id": "uncertain",
+      "count": 3,
+      "effect": "109.6"
+    }
+  ],
+  "dimensions": [
+    {
+      "column": "product",
+      "reconciles": true,
+      "brokenValues": 0,
+      "values": 8
+    },
+    {
+      "column": "region",
+      "reconciles": true,
+      "brokenValues": 0,
+      "values": 4
+    },
+    {
+      "column": "channel",
+      "reconciles": true,
+      "brokenValues": 0,
+      "values": 3
+    }
+  ],
+  "checks": [
+    {
+      "id": "duplicate_keys_later",
+      "severity": "caution",
+      "title": "1 key appears more than once in the later file",
+      "detail": "2 rows share “FS-10553”. Rows with a repeated key are never paired; they are listed as uncertain, from both files.",
+      "count": 2,
+      "side": "later",
+      "selection": "duplicate_keys_later",
+      "hasRows": true
+    }
+  ],
+  "verdict": {
+    "level": "caution",
+    "title": "Read with care",
+    "reasons": [
+      "1 key appears more than once in the later file"
+    ]
+  },
+  "reconciles": true,
+  "numberStyles": {
+    "earlier": "en",
+    "later": "en"
+  },
+  "decimals": 2
+}

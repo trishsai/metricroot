@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install and build, Metricroot</title><meta name="description" content="Install and build for Metricroot.">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml"><link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../style.css"></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="nav wrap">
+  <a class="brand" href="../index.html" aria-label="Metricroot, home">
+    <svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" fill="none" stroke-width="8"><path stroke="currentColor" d="M10 32V19a9 9 0 0 1 9-9h26a9 9 0 0 1 9 9v9M32 10v34"/><path class="tip" d="M54 33v23"/></svg>
+    <span>Metricroot</span>
+  </a>
+  <nav aria-label="Main"><a href="user-guide.html">Guide</a><a class="wide" href="architecture.html">How it works</a><a href="https://github.com/trishsai/metricroot">Source</a></nav>
+</header>
+<div class="doc wrap"><nav aria-label="Documentation"><a href="user-guide.html">User guide</a><a href="architecture.html">How it works</a><a href="performance.html">Measured sizes</a><a href="packaging.html" aria-current=page>Install and build</a></nav><main id="main"><article><h1 id="packaging-metricroot">Packaging Metricroot</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Output</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS 14.4+, Apple silicon</td>
+<td><code>Metricroot.app</code> inside <code>Metricroot-&lt;version&gt;-macos-arm64.dmg</code></td>
+<td>Built on macOS 15.6.1. The bundled app passes its smoke test with the sample</td>
+</tr>
+<tr>
+<td>Windows x64</td>
+<td>portable <code>.zip</code> and Inno Setup <code>-setup.exe</code></td>
+<td><strong>Not produced or tested.</strong> The scripts have never run on Windows</td>
+</tr>
+</tbody>
+</table></div>
+<p>Intel Macs are not supported: the build is arm64 only.</p>
+<p>The version number lives in one place, <code>app/src/metricroot/__init__.py</code>.</p>
+<h2 id="macos">macOS</h2>
+<p>Needs an Apple silicon Mac, Python 3.14 (python.org installer or equivalent) and
+the Xcode command line tools (<code>xcode-select --install</code>). From the repository:</p>
+<pre><code class="language-bash">app/packaging/build_macos.sh
+</code></pre>
+<p>The script:</p>
+<ol>
+<li>creates the virtual environment if it is missing and installs
+   <code>app/packaging/requirements-build.txt</code>;</li>
+<li>copies the sources to the internal disk (ExFAT volumes have no symlinks and
+   collect <code>._*</code> files, so nothing is built there);</li>
+<li>skips DuckDB's <code>excel</code> extension, unless <code>METRICROOT_BUNDLE_EXCEL=1</code>, in which
+   case it fetches it if needed and checks that it loads;</li>
+<li>runs PyInstaller with <code>metricroot.spec</code>;</li>
+<li>signs the app and verifies it with <code>codesign --verify --deep --strict</code>;</li>
+<li>runs the smoke test from inside the bundle with the network denied
+   (<code>sandbox-exec</code>) and a temporary <code>METRICROOT_HOME</code>;</li>
+<li>writes the <code>.dmg</code> (with an Applications link) and <code>SHA256SUMS</code> to <code>dist/</code>.</li>
+</ol>
+<p>Only step 1, and step 3 when the extension is asked for, can use the network, and
+only when something is missing.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Meaning</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>METRICROOT_BUILD</code></td>
+<td>work folder, must be on an APFS volume</td>
+<td><code>~/Library/Caches/metricroot-build</code></td>
+</tr>
+<tr>
+<td><code>METRICROOT_VENV</code></td>
+<td>Python environment</td>
+<td><code>$METRICROOT_BUILD/venv</code></td>
+</tr>
+<tr>
+<td><code>METRICROOT_OUT</code></td>
+<td>where the <code>.dmg</code> and <code>SHA256SUMS</code> go</td>
+<td><code>&lt;repo&gt;/dist</code></td>
+</tr>
+<tr>
+<td><code>METRICROOT_SRC</code></td>
+<td>folder containing the <code>metricroot</code> package</td>
+<td><code>app/src</code></td>
+</tr>
+<tr>
+<td><code>METRICROOT_BUNDLE_EXCEL</code></td>
+<td><code>1</code> puts the DuckDB excel extension in the bundle</td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td><code>MACOS_SIGN_IDENTITY</code></td>
+<td>Developer ID identity (see below)</td>
+<td>ad-hoc</td>
+</tr>
+<tr>
+<td><code>NOTARY_PROFILE</code></td>
+<td><code>notarytool</code> keychain profile</td>
+<td>not notarised</td>
+</tr>
+<tr>
+<td><code>PYTHON</code></td>
+<td>interpreter used to create the environment</td>
+<td><code>python3</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The finished app stays in <code>$METRICROOT_BUILD/dist/Metricroot.app</code>.</p>
+<h3 id="opening-an-ad-hoc-signed-build">Opening an ad-hoc signed build</h3>
+<p>An ad-hoc signature shows that the files have not changed since the build. It
+does not identify a developer, and Gatekeeper rejects it (<code>spctl -a</code> prints
+<code>rejected</code>). A copy built on your own Mac has no quarantine flag and opens
+normally. A <strong>downloaded</strong> copy is blocked the first time. On macOS 15 and later:</p>
+<ol>
+<li>Open the <code>.dmg</code> and drag Metricroot to Applications.</li>
+<li>Open Metricroot. macOS says it could not verify the app. Choose <strong>Done</strong>.</li>
+<li>Open <strong>System Settings → Privacy &amp; Security</strong>, scroll to <strong>Security</strong> and
+   click <strong>Open Anyway</strong> next to Metricroot.</li>
+<li>Confirm with your password or Touch ID. Later launches open normally.</li>
+</ol>
+<p>On macOS 14, Control-click the app, choose <strong>Open</strong>, then <strong>Open</strong> again. That
+shortcut no longer works on macOS 15.</p>
+<p>A terminal alternative, for people who have checked the download against
+<code>SHA256SUMS</code> (<code>shasum -a 256 -c SHA256SUMS</code>):</p>
+<pre><code class="language-bash">xattr -dr com.apple.quarantine /Applications/Metricroot.app
+</code></pre>
+<p>This download-and-open sequence has not been rehearsed with a quarantined copy of
+the app; the steps are Apple's documented behaviour.</p>
+<h3 id="signing-and-notarising-with-a-developer-id">Signing and notarising with a Developer ID</h3>
+<p>Needs a paid Apple Developer account with a "Developer ID Application"
+certificate in the keychain. <strong>This path has not been run.</strong></p>
+<pre><code class="language-bash">security find-identity -v -p codesigning        # copy the identity name
+
+# once: store notary credentials in the keychain (asks for an app-specific password)
+xcrun notarytool store-credentials metricroot-notary --apple-id &lt;apple-id&gt; --team-id &lt;team-id&gt;
+
+MACOS_SIGN_IDENTITY=&quot;Developer ID Application: &lt;name&gt; (&lt;team-id&gt;)&quot; \
+NOTARY_PROFILE=metricroot-notary \
+app/packaging/build_macos.sh
+</code></pre>
+<p>Instead of <code>NOTARY_PROFILE</code>, <code>NOTARY_APPLE_ID</code>, <code>NOTARY_TEAM_ID</code> and
+<code>NOTARY_PASSWORD</code> can be set. The script signs with the hardened runtime,
+notarises and staples the app, then signs, notarises and staples the <code>.dmg</code>.
+Check the result with <code>spctl -a -vvv -t exec &lt;app&gt;</code> and
+<code>xcrun stapler validate &lt;dmg&gt;</code>.</p>
+<p>If you build with <code>METRICROOT_BUNDLE_EXCEL=1</code>, notarisation may fail:
+<code>excel.duckdb_extension</code> is a native library that carries DuckDB's own signature,
+not an Apple Developer ID one, and <code>codesign</code> cannot re-sign it without damaging
+it. <code>xcrun notarytool log &lt;id&gt;</code> names the file. The default build leaves it out.</p>
+<h2 id="the-duckdb-excel-extension">The DuckDB excel extension</h2>
+<p>It is not bundled by default. <code>METRICROOT_BUNDLE_EXCEL</code> is <code>0</code> in both build
+scripts because the app reads <code>.xlsx</code> with openpyxl (see
+<a href="architecture.html">how it works</a>). The app does not use the extension.</p>
+<p>The option remains for experiments. With <code>METRICROOT_BUNDLE_EXCEL=1</code> the file is
+a build input, never downloaded by the app, and is placed at</p>
+<pre><code>metricroot/assets/duckdb/&lt;duckdb version&gt;/&lt;platform&gt;/excel.duckdb_extension
+</code></pre>
+<p>The smoke test then checks that it loads. To fetch it by hand:</p>
+<pre><code class="language-bash">python app/packaging/fetch_excel_extension.py &lt;cache folder&gt;
+</code></pre>
+<h3 id="first-launch">First launch</h3>
+<p>The first launch after installing takes a few seconds while macOS checks the app: 3 to 5 s when measured, and 33 s once on a busy machine. Later launches took 1 to 1.5 s.</p>
+<h2 id="windows">Windows</h2>
+<p><strong>Not produced or tested: there was no Windows machine.</strong> Treat the first run,
+locally or in CI, as part of development.</p>
+<p>Needs Windows 10 (1809) or later, x64, Python 3.14, and optionally
+<a href="https://jrsoftware.org/isinfo.php">Inno Setup 6</a>.</p>
+<pre><code class="language-powershell">powershell -ExecutionPolicy Bypass -File app\packaging\build_windows.ps1
+</code></pre>
+<p>It builds in <code>%LOCALAPPDATA%\metricroot-build</code>, runs the smoke test from the
+bundle, and writes to <code>dist\</code>:</p>
+<ul>
+<li><code>Metricroot-&lt;version&gt;-windows-x64.zip</code>: unzip anywhere and run <code>Metricroot.exe</code>;</li>
+<li><code>Metricroot-&lt;version&gt;-windows-x64-setup.exe</code>, only if Inno Setup is installed;</li>
+<li><code>SHA256SUMS-windows</code>.</li>
+</ul>
+<p>The smoke test there does not block the network.</p>
+<p>Nothing is signed. SmartScreen shows "Windows protected your PC"; the user picks
+<strong>More info → Run anyway</strong>. To sign, run <code>signtool sign /fd SHA256 /tr
+&lt;timestamp-url&gt; /td SHA256 ...</code> on <code>Metricroot.exe</code> before packaging and on the
+setup file after.</p>
+<h2 id="continuous-integration">Continuous integration</h2>
+<p><code>.github/workflows/build.yml</code> runs the tests on macOS (arm64) and Windows for
+pushes to <code>main</code> and pull requests. A tag such as <code>v0.1.0</code> (which must match
+<code>__version__</code>), or a manual run, also builds both packages and uploads them as
+workflow artefacts. It does not create a GitHub release, and it signs nothing.
+The workflow has not been run.</p>
+<h2 id="developer-flags">Developer flags</h2>
+<p>These work both as <code>python -m metricroot</code> and on the packaged executable
+(<code>Metricroot.app/Contents/MacOS/Metricroot</code>).</p>
+<pre><code class="language-bash">Metricroot earlier.csv later.csv                  # new comparison of the two files
+Metricroot --smoke-test                           # one JSON line, exit 0 or 1
+Metricroot --screenshot shot.png --size 1440x900 --theme dark --page result
+Metricroot --screenshot shot.png --page result earlier.csv later.csv
+</code></pre>
+<p><code>--delay MS</code> sets the settle time before the picture (1200 ms), <code>--timeout S</code> the
+longest wait, and <code>--report PATH</code> also writes the JSON line to a file.</p>
+<p>Screenshot and smoke-test runs use a temporary <code>METRICROOT_HOME</code> unless one is
+set, so they never touch real comparisons or settings. The image has the
+display's pixel density (1200×800 gives 2400×1600 on a Retina screen). A size
+larger than the screen may be clamped; the JSON line reports the size used.
+<code>--page welcome</code> fails unless the app is already on that page.</p>
+<h2 id="how-the-bundle-is-trimmed">How the bundle is trimmed</h2>
+<p><code>app/packaging/qt_trim.py</code> keeps an allow-list of QML modules plus anything the
+app's <code>.qml</code> files import, a few Qt plugins, and only the Qt libraries those link
+to. Translations are dropped. QtWebEngine is not in <code>PySide6-Essentials</code> at all.
+If a QML module is reported missing in a packaged build, add its folder to
+<code>BASE_MODULES</code>. A module imported only from JavaScript strings, or only by
+another module, is not detected.</p>
+<h2 id="minimum-macos-version">Minimum macOS version</h2>
+<p><code>LSMinimumSystemVersion</code> is 14.4, the highest deployment target of the bundled Qt
+libraries. Two oddities: the PySide6 wheel is tagged <code>macosx_14_0</code>, and its
+Python binding modules declare 26.0 although they load and run on 15.6.1. The
+app has only been run on 15.6.1, so 14.4 is unverified.</p></article></main></div></body></html>

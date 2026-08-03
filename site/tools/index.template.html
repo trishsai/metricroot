@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Metricroot: find the rows behind a changed number</title>
+<meta name="description" content="Metricroot compares two versions of a CSV, Parquet or Excel file and shows exactly which records account for a changed total. A free desktop app that works offline.">
+<meta name="theme-color" content="#f6f9fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101d25" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Metricroot: find the rows behind a changed number">
+<meta property="og:description" content="Compare two versions of a data file and see which records account for the change.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/og.png">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav wrap">
+  <a class="brand" href="#top" aria-label="Metricroot, home">
+    <svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" fill="none" stroke-width="8"><path stroke="currentColor" d="M10 32V19a9 9 0 0 1 9-9h26a9 9 0 0 1 9 9v9M32 10v34"/><path class="tip" d="M54 33v23"/></svg>
+    <span>Metricroot</span>
+  </a>
+  <nav aria-label="Main"><a href="docs/user-guide.html">Guide</a><a class="wide" href="docs/architecture.html">How it works</a><a href="https://github.com/trishsai/metricroot">Source</a></nav>
+</header>
+
+<main id="main">
+<section class="hero wrap" id="top">
+  <h1>A total changed between two exports. Metricroot finds the rows that account for it.</h1>
+  <div class="cta">
+    <a class="btn primary" href="#download">Download for Mac</a>
+    <a class="btn" href="docs/user-guide.html">Read the guide</a>
+    <span class="aside">Free and open source. Works offline.</span>
+  </div>
+  <div class="figure" role="img" aria-label="Revenue in the sample data goes from {{earlierText}} to {{laterText}}">
+    <div class="roll" id="roll" data-from="{{earlierText}}" data-to="{{laterText}}" aria-hidden="true">{{laterText}}</div>
+    <p class="was" aria-hidden="true"><span>It was {{earlierText}} last week.</span> <strong>{{deltaText}}</strong></p>
+  </div>
+</section>
+
+<section class="scene" id="scene" aria-label="How the change breaks down">
+  <div class="stick">
+    <div class="wrap stage">
+      <div class="say" id="say">
+        <p class="on">The total barely moved. But every mark here is a record from the sample files, and there are <strong>{{allText}}</strong> of them.</p>
+        <p><strong>{{sameText}} records</strong> are the same in both files, so they drop away.</p>
+        <p>The other <strong>{{changedText}}</strong> account for all of <strong>{{deltaText}}</strong>. New and removed orders nearly cancelled out, which the total alone would never show.</p>
+      </div>
+      <div class="field" id="field">
+        <canvas id="cv" aria-hidden="true"></canvas>
+        <ol class="ledger" id="ledger">
+{{ledger}}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="app wrap">
+  <div class="copy">
+    <h2>Pick a contribution, get its rows</h2>
+    <p>Choose any bar and the table below shows only the records behind it, with the earlier and later values side by side and the row number each came from. This is the app running on its bundled sample.</p>
+  </div>
+  <figure class="shot">
+    <video id="demo" muted loop playsinline preload="none" poster="img/demo-poster.webp" width="1360" height="880" aria-label="Screen recording: selecting contributions in Metricroot filters the evidence table to the records behind them">
+      <source src="img/demo.mp4" type="video/mp4">
+    </video>
+    <button class="btn play" id="play" type="button">Play recording</button>
+  </figure>
+</section>
+
+<section class="pair wrap">
+  <div class="copy">
+    <h2>It checks the files before it explains them</h2>
+    <p>Duplicate keys, missing columns, numbers stored as text, a sudden run of blanks, dollars turned into cents. You see these first, with the rows involved.</p>
+    <p>If the data can’t support an answer, the breakdown is held back and the app says why. It never claims to know the business reason.</p>
+  </div>
+  <figure class="shot"><picture><source srcset="img/held-phone-dark.webp" media="(max-width: 600px) and (prefers-color-scheme: dark)"><source srcset="img/held-phone-light.webp" media="(max-width: 600px)"><source srcset="img/held-dark.webp" media="(prefers-color-scheme: dark)"><img class="held" src="img/held-light.webp" width="1200" height="776" loading="lazy" decoding="async" alt="Metricroot marking a comparison as not reliable, listing the problems found and holding back the breakdown"></picture></figure>
+</section>
+
+<section class="pair flip wrap">
+  <div class="copy">
+    <h2>Someone else can check your answer</h2>
+    <p>Export a one-file report with the totals, the arithmetic, the settings and the file fingerprints, plus the supporting rows as CSV. Save the setup and run it again on next week’s files.</p>
+    <p><a href="example/report.html">Open the sample report</a></p>
+  </div>
+  <figure class="shot"><picture><source srcset="img/report-phone-dark.webp" media="(max-width: 600px) and (prefers-color-scheme: dark)"><source srcset="img/report-phone-light.webp" media="(max-width: 600px)"><source srcset="img/report-dark.webp" media="(prefers-color-scheme: dark)"><img class="report" src="img/report-light.webp" width="1200" height="776" loading="lazy" decoding="async" alt="An exported Metricroot report showing the verdict, totals and reconciliation table"></picture></figure>
+</section>
+
+<section class="facts wrap">
+  <h2>What to expect</h2>
+  <dl>
+    <div><dt>Files</dt><dd>CSV, Parquet and .xlsx. The two versions can use different column names. Old .xls files need saving as .xlsx first.</dd></div>
+    <div><dt>Measures</dt><dd>The sum of a numeric column, or a count of records, with optional filters and one or more category columns.</dd></div>
+    <div><dt>Size</dt><dd>{{sizeText}}</dd></div>
+    <div><dt>Privacy</dt><dd>Everything runs on your computer. No account, no upload, no tracking and no internet connection needed.</dd></div>
+    <div><dt>Not included</dt><dd>Averages, live database connections and tracing spreadsheet formulas are outside this first release.</dd></div>
+  </dl>
+</section>
+
+<section class="get" id="download">
+  <div class="wrap">
+    <h2>Try it on your own two files</h2>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/trishsai/metricroot/releases/download/v0.1.0/Metricroot-0.1.0-macos-arm64.dmg">Download for Mac</a>
+      <a class="btn" href="https://github.com/trishsai/metricroot/releases/tag/v0.1.0">Release notes</a>
+      <a class="btn" href="https://github.com/trishsai/metricroot">View the source</a>
+    </div>
+    <p><strong>Alpha 1</strong>, an early release. {{macText}} The app is not notarised by Apple yet, so the first launch needs <a href="docs/packaging.html">one extra step</a>.</p>
+    <p>There is no Windows download yet. You can <a href="docs/packaging.html">build it on Windows</a> from the source.</p>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <p>Metricroot Alpha 1 ({{version}}), MIT licence. The sample data is made up.</p>
+  <nav aria-label="Documentation"><a href="docs/user-guide.html">Guide</a><a href="docs/architecture.html">How it works</a><a href="docs/packaging.html">Install and build</a><a href="docs/performance.html">Measured sizes</a><a href="https://github.com/trishsai/metricroot/releases">Releases</a></nav>
+</footer>
+<script type="application/json" id="cells">{{cells}}</script>
+<script src="app.js" defer></script>
+</body>
+</html>

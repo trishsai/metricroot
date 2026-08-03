@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measured sizes, Metricroot</title><meta name="description" content="Measured sizes for Metricroot.">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml"><link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../style.css"></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="nav wrap">
+  <a class="brand" href="../index.html" aria-label="Metricroot, home">
+    <svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" fill="none" stroke-width="8"><path stroke="currentColor" d="M10 32V19a9 9 0 0 1 9-9h26a9 9 0 0 1 9 9v9M32 10v34"/><path class="tip" d="M54 33v23"/></svg>
+    <span>Metricroot</span>
+  </a>
+  <nav aria-label="Main"><a href="user-guide.html">Guide</a><a class="wide" href="architecture.html">How it works</a><a href="https://github.com/trishsai/metricroot">Source</a></nav>
+</header>
+<div class="doc wrap"><nav aria-label="Documentation"><a href="user-guide.html">User guide</a><a href="architecture.html">How it works</a><a href="performance.html" aria-current=page>Measured sizes</a><a href="packaging.html">Install and build</a></nav><main id="main"><article><h1 id="measured-sizes">Measured sizes</h1>
+<p>These are measurements from one machine. They are not limits or promises.</p>
+<h2 id="machine">Machine</h2>
+<p>Apple M2 (8 cores), 16 GB memory, macOS 15.6.1, internal SSD. Python 3.14, DuckDB 2.0.1, PySide6 6.12.1. Measured 25 December 2026, from source, not from a packaged build.</p>
+<h2 id="public-files-through-the-command-line">Public files, through the command line</h2>
+<p>The times include export.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Size of each file</th>
+<th>Rows</th>
+<th style="text-align: right;">Total time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Our World in Data energy, two published versions, CSV</td>
+<td>9.2 MB</td>
+<td>23,232 and 23,377 (130 columns)</td>
+<td style="text-align: right;">5.0 s</td>
+</tr>
+<tr>
+<td>The same dataset as .xlsx</td>
+<td>7.5 and 7.6 MB</td>
+<td>17,432 and 17,467</td>
+<td style="text-align: right;">16.9 s</td>
+</tr>
+<tr>
+<td>OurAirports, CSV</td>
+<td>12.8 MB</td>
+<td>86,597 and 86,601</td>
+<td style="text-align: right;">8.2 s</td>
+</tr>
+<tr>
+<td>NYC yellow taxi, January and February 2024, Parquet</td>
+<td>50 MB</td>
+<td>about 3 million</td>
+<td style="text-align: right;">172 s</td>
+</tr>
+</tbody>
+</table></div>
+<p>The taxi time includes writing 5.9 million evidence rows to CSV. Those two files are two different months, not two versions of one table, so Metricroot marks the result <strong>Do not rely on this</strong>. It is here as a size measurement only.</p>
+<p>The same taxi pair in the app: 10.0 s to read and check both files, 16.5 s to compare them, a longest interface stall of 28 ms, and 0.4 s to cancel a comparison part way.</p>
+<h2 id="generated-files-through-the-app">Generated files, through the app</h2>
+<p>The data is a made-up order book with 9 columns. Against the earlier file, the later one removes 1% of rows, adds 1%, changes 2%, moves 0.5% to another region and repeats a few keys. Key: order id. Measure: sum of revenue. Categories: product, region, channel.</p>
+<p>Other work was running on the machine, with a one-minute load average of 6 to 9. One earlier 5 million row run, made while the load average was above 40, took four times as long to compare and had one 1.1 s interface stall. Treat the times as a guide.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Pair</th>
+<th>File</th>
+<th style="text-align: right;">Bytes</th>
+<th style="text-align: right;">Rows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1M</td>
+<td>earlier.csv</td>
+<td style="text-align: right;">71,741,968</td>
+<td style="text-align: right;">1,000,000</td>
+</tr>
+<tr>
+<td>1M</td>
+<td>later.csv</td>
+<td style="text-align: right;">71,748,955</td>
+<td style="text-align: right;">1,000,010</td>
+</tr>
+<tr>
+<td>5M</td>
+<td>earlier.csv</td>
+<td style="text-align: right;">358,709,467</td>
+<td style="text-align: right;">5,000,000</td>
+</tr>
+<tr>
+<td>5M</td>
+<td>later.csv</td>
+<td style="text-align: right;">358,744,384</td>
+<td style="text-align: right;">5,000,050</td>
+</tr>
+</tbody>
+</table></div>
+<p>"Longest stall" is the longest the interface went without responding during a step.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th style="text-align: right;">1M seconds</th>
+<th style="text-align: right;">1M longest stall</th>
+<th style="text-align: right;">5M seconds</th>
+<th style="text-align: right;">5M longest stall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Import and profile, earlier</td>
+<td style="text-align: right;">3.30</td>
+<td style="text-align: right;">13 ms</td>
+<td style="text-align: right;">15.88</td>
+<td style="text-align: right;">14 ms</td>
+</tr>
+<tr>
+<td>Import and profile, later</td>
+<td style="text-align: right;">3.86</td>
+<td style="text-align: right;">12 ms</td>
+<td style="text-align: right;">19.01</td>
+<td style="text-align: right;">28 ms</td>
+</tr>
+<tr>
+<td>Match columns and preflight checks</td>
+<td style="text-align: right;">1.96</td>
+<td style="text-align: right;">13 ms</td>
+<td style="text-align: right;">12.12</td>
+<td style="text-align: right;">39 ms</td>
+</tr>
+<tr>
+<td>Compare, and save the run</td>
+<td style="text-align: right;">5.26</td>
+<td style="text-align: right;">16 ms</td>
+<td style="text-align: right;">32.75</td>
+<td style="text-align: right;">50 ms</td>
+</tr>
+<tr>
+<td>Page to the middle of the table</td>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: right;">14 ms</td>
+<td style="text-align: right;">0.07</td>
+<td style="text-align: right;">14 ms</td>
+</tr>
+<tr>
+<td>Sort by key</td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">15 ms</td>
+<td style="text-align: right;">0.22</td>
+<td style="text-align: right;">15 ms</td>
+</tr>
+<tr>
+<td>Sort by earlier value</td>
+<td style="text-align: right;">0.06</td>
+<td style="text-align: right;">9 ms</td>
+<td style="text-align: right;">0.22</td>
+<td style="text-align: right;">16 ms</td>
+</tr>
+<tr>
+<td>Sort by effect</td>
+<td style="text-align: right;">0.06</td>
+<td style="text-align: right;">15 ms</td>
+<td style="text-align: right;">0.15</td>
+<td style="text-align: right;">14 ms</td>
+</tr>
+<tr>
+<td>Search</td>
+<td style="text-align: right;">0.06</td>
+<td style="text-align: right;">10 ms</td>
+<td style="text-align: right;">0.27</td>
+<td style="text-align: right;">14 ms</td>
+</tr>
+<tr>
+<td>Clear search</td>
+<td style="text-align: right;">0.06</td>
+<td style="text-align: right;">15 ms</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">15 ms</td>
+</tr>
+<tr>
+<td>Open one category value</td>
+<td style="text-align: right;">0.12</td>
+<td style="text-align: right;">15 ms</td>
+<td style="text-align: right;">0.42</td>
+<td style="text-align: right;">15 ms</td>
+</tr>
+<tr>
+<td>Switch breakdown column</td>
+<td style="text-align: right;">0.06</td>
+<td style="text-align: right;">15 ms</td>
+<td style="text-align: right;">0.22</td>
+<td style="text-align: right;">16 ms</td>
+</tr>
+<tr>
+<td>Export report (HTML)</td>
+<td style="text-align: right;">0.08</td>
+<td style="text-align: right;">5 ms</td>
+<td style="text-align: right;">0.27</td>
+<td style="text-align: right;">13 ms</td>
+</tr>
+<tr>
+<td>Export all affected rows (CSV)</td>
+<td style="text-align: right;">1.33</td>
+<td style="text-align: right;">18 ms</td>
+<td style="text-align: right;">7.65</td>
+<td style="text-align: right;">63 ms</td>
+</tr>
+<tr>
+<td>Whole session, wall clock</td>
+<td style="text-align: right;">16.7</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">89.9</td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table></div>
+<p>Sorting and searching work over the affected rows (45,030 for 1M, 225,150 for 5M), not over every row of the files.</p>
+<h3 id="memory-and-disk">Memory and disk</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">1M</th>
+<th style="text-align: right;">5M</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Maximum resident set size</td>
+<td style="text-align: right;">0.85 GB</td>
+<td style="text-align: right;">2.18 GB</td>
+</tr>
+<tr>
+<td>Peak memory footprint</td>
+<td style="text-align: right;">0.32 GB</td>
+<td style="text-align: right;">1.93 GB</td>
+</tr>
+<tr>
+<td>analysis.duckdb</td>
+<td style="text-align: right;">163 MB</td>
+<td style="text-align: right;">807 MB</td>
+</tr>
+<tr>
+<td>Stored copies of both files</td>
+<td style="text-align: right;">143 MB</td>
+<td style="text-align: right;">717 MB</td>
+</tr>
+<tr>
+<td>Setup scratch space, removed on exit</td>
+<td style="text-align: right;">186 MB</td>
+<td style="text-align: right;">923 MB</td>
+</tr>
+<tr>
+<td>records.csv, all affected rows</td>
+<td style="text-align: right;">9 MB</td>
+<td style="text-align: right;">45 MB</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="results">Results</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">1M</th>
+<th style="text-align: right;">5M</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Earlier total</td>
+<td style="text-align: right;">328,066,999.88</td>
+<td style="text-align: right;">1,640,324,882.26</td>
+</tr>
+<tr>
+<td>Later total</td>
+<td style="text-align: right;">328,608,480.84</td>
+<td style="text-align: right;">1,643,028,751.66</td>
+</tr>
+<tr>
+<td>Change</td>
+<td style="text-align: right;">+541,480.96</td>
+<td style="text-align: right;">+2,703,869.40</td>
+</tr>
+<tr>
+<td>Unexplained</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="other-formats">Other formats</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th style="text-align: right;">Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.xlsx, 200,000 rows by 9 columns (10,317,207 bytes), import</td>
+<td style="text-align: right;">14.1 s</td>
+</tr>
+<tr>
+<td>.xlsx, two sheets of about 17,400 rows by 122 columns, import both</td>
+<td style="text-align: right;">14.1 s</td>
+</tr>
+<tr>
+<td>Parquet, 2.96 million and 3.01 million rows by 19 columns, import both</td>
+<td style="text-align: right;">7.7 s</td>
+</tr>
+<tr>
+<td>Parquet, the same pair, compare (almost every row new or removed)</td>
+<td style="text-align: right;">16.2 s</td>
+</tr>
+</tbody>
+</table></div>
+<p>.xlsx is the slow format, at about 130,000 cells a second here. A sheet of a million rows would take over a minute to import. It runs in the background and can be cancelled.</p>
+<h2 id="how-to-repeat-the-generated-runs">How to repeat the generated runs</h2>
+<p>From the <code>app</code> folder, with the project's Python environment:</p>
+<pre><code class="language-bash">python tests/perf.py make 1000000 FOLDER
+/usr/bin/time -l python tests/perf.py run FOLDER APP_HOME
+</code></pre>
+<p><code>FOLDER</code> receives the two files. <code>APP_HOME</code> is an empty folder used in place of your Metricroot data. Put both outside the repository. <code>run</code> drives the same Qt objects the interface uses, without a window, so each time includes saving the run. <code>/usr/bin/time -l</code> is the macOS form.</p></article></main></div></body></html>

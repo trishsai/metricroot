@@ -1,0 +1,42 @@
+﻿key,class,reason,earlier_row,later_row,earlier_value,later_value,effect,earlier.order_id,later.order_id,earlier.order_date,later.order_date,earlier.product,later.product,earlier.region,later.sales_region,earlier.channel,later.channel,earlier.units,later.units,earlier.unit_price,later.unit_price,earlier.revenue,later.revenue
+FS-10527,Removed,This key is only in the earlier file.,108,,768.00,,-768.00,FS-10527,,2026-02-28,,Wool throw,,East,,Trade account,,12,,64.00,,768.00,
+FS-10577,Removed,This key is only in the earlier file.,158,,768.00,,-768.00,FS-10577,,2026-03-09,,Wool throw,,West,,Online,,12,,64.00,,768.00,
+FS-10582,Removed,This key is only in the earlier file.,163,,768.00,,-768.00,FS-10582,,2026-03-10,,Wool throw,,South,,Online,,12,,64.00,,768.00,
+FS-10614,New,This key is only in the later file.,,186,,657.60,657.60,,FS-10614,,2026-03-18,,Enamel saucepan,,West,,Online,,24,,27.40,,657.60
+FS-10427,Removed,This key is only in the earlier file.,8,,640.00,,-640.00,FS-10427,,2026-02-10,,Wool throw,,South,,Phone,,10,,64.00,,640.00,
+FS-10440,Removed,This key is only in the earlier file.,21,,640.00,,-640.00,FS-10440,,2026-02-12,,Wool throw,,North,,Trade account,,10,,64.00,,640.00,
+FS-10483,Removed,This key is only in the earlier file.,64,,640.00,,-640.00,FS-10483,,2026-02-20,,Wool throw,,West,,Trade account,,10,,64.00,,640.00,
+FS-10610,New,This key is only in the later file.,,182,,512.00,512.00,,FS-10610,,2026-03-17,,Oak serving board,,South,,Online,,16,,32.00,,512.00
+FS-10607,New,This key is only in the later file.,,179,,444.00,444.00,,FS-10607,,2026-03-16,,Stoneware mug set,,North,,Trade account,,24,,18.50,,444.00
+FS-10609,New,This key is only in the later file.,,181,,432.00,432.00,,FS-10609,,2026-03-17,,Ceramic planter,,East,,Trade account,,20,,21.60,,432.00
+FS-10611,New,This key is only in the later file.,,183,,370.00,370.00,,FS-10611,,2026-03-17,,Stoneware mug set,,South,,Trade account,,20,,18.50,,370.00
+FS-10443,Changed,In both files; the value differs.,24,21,148.00,481.00,333.00,FS-10443,FS-10443,2026-02-13,2026-02-13,Stoneware mug set,Stoneware mug set,South,South,Trade account,Trade account,8,26,18.50,18.50,148.00,481.00
+FS-10605,New,This key is only in the later file.,,177,,320.00,320.00,,FS-10605,,2026-03-16,,Oak serving board,,South,,Trade account,,10,,32.00,,320.00
+FS-10615,New,This key is only in the later file.,,187,,284.00,284.00,,FS-10615,,2026-03-18,,Glass storage jars,,North,,Online,,20,,14.20,,284.00
+FS-10602,New,This key is only in the later file.,,174,,274.00,274.00,,FS-10602,,2026-03-15,,Enamel saucepan,,West,,Online,,10,,27.40,,274.00
+FS-10613,New,This key is only in the later file.,,185,,234.00,234.00,,FS-10613,,2026-03-18,,Linen tea towels,,West,,Online,,24,,9.75,,234.00
+FS-10428,Removed,This key is only in the earlier file.,9,,227.20,,-227.20,FS-10428,,2026-02-10,,Glass storage jars,,South,,Online,,16,,14.20,,227.20,
+FS-10608,New,This key is only in the later file.,,180,,222.00,222.00,,FS-10608,,2026-03-16,,Stoneware mug set,,South,,Phone,,12,,18.50,,222.00
+FS-10604,New,This key is only in the later file.,,176,,219.20,219.20,,FS-10604,,2026-03-15,,Enamel saucepan,,North,,Trade account,,8,,27.40,,219.20
+FS-10612,New,This key is only in the later file.,,184,,219.20,219.20,,FS-10612,,2026-03-17,,Enamel saucepan,,East,,Trade account,,8,,27.40,,219.20
+FS-10511,Removed,This key is only in the earlier file.,92,,192.00,,-192.00,FS-10511,,2026-02-25,,Oak serving board,,West,,Online,,6,,32.00,,192.00,
+FS-10580,Removed,This key is only in the earlier file.,161,,192.00,,-192.00,FS-10580,,2026-03-10,,Oak serving board,,South,,Trade account,,6,,32.00,,192.00,
+FS-10616,New,This key is only in the later file.,,188,,172.80,172.80,,FS-10616,,2026-03-18,,Ceramic planter,,East,,Trade account,,8,,21.60,,172.80
+FS-10617,New,This key is only in the later file.,,189,,172.80,172.80,,FS-10617,,2026-03-19,,Ceramic planter,,East,,Trade account,,8,,21.60,,172.80
+FS-10544,Changed,In both files; the value differs.,125,118,438.40,274.00,-164.40,FS-10544,FS-10544,2026-03-03,2026-03-03,Enamel saucepan,Enamel saucepan,East,East,Trade account,Trade account,16,10,27.40,27.40,438.40,274.00
+FS-10606,New,This key is only in the later file.,,178,,156.00,156.00,,FS-10606,,2026-03-16,,Linen tea towels,,West,,Phone,,16,,9.75,,156.00
+FS-10601,New,This key is only in the later file.,,173,,126.40,126.40,,FS-10601,,2026-03-15,,Beeswax candles,,North,,Online,,16,,7.90,,126.40
+FS-10603,New,This key is only in the later file.,,175,,113.60,113.60,,FS-10603,,2026-03-15,,Glass storage jars,,West,,Trade account,,8,,14.20,,113.60
+FS-10553,Uncertain,"This key appears more than once, so its rows are not paired.",,127,,109.60,109.60,,FS-10553,,2026-03-05,,Enamel saucepan,,South,,Trade account,,4,,27.40,,109.60
+FS-10553,Uncertain,"This key appears more than once, so its rows are not paired.",,128,,109.60,109.60,,FS-10553,,2026-03-05,,Enamel saucepan,,South,,Trade account,,4,,27.40,,109.60
+FS-10553,Uncertain,"This key appears more than once, so its rows are not paired.",134,,109.60,,-109.60,FS-10553,,2026-03-05,,Enamel saucepan,,South,,Trade account,,4,,27.40,,109.60,
+FS-10534,Changed,In both files; the value differs.,115,108,117.00,195.00,78.00,FS-10534,FS-10534,2026-03-01,2026-03-01,Linen tea towels,Linen tea towels,South,South,Phone,Phone,12,20,9.75,9.75,117.00,195.00
+FS-10450,Changed,In both files; the value differs.,31,28,94.80,31.60,-63.20,FS-10450,FS-10450,2026-02-14,2026-02-14,Beeswax candles,Beeswax candles,East,East,Trade account,Trade account,12,4,7.90,7.90,94.80,31.60
+FS-10477,Removed,This key is only in the earlier file.,58,,58.50,,-58.50,FS-10477,,2026-02-19,,Linen tea towels,,North,,Online,,6,,9.75,,58.50,
+FS-10541,Moved,In both files; region differs and so does the value.,122,115,63.20,110.60,47.40,FS-10541,FS-10541,2026-03-03,2026-03-03,Beeswax candles,Beeswax candles,East,North,Trade account,Trade account,8,14,7.90,7.90,63.20,110.60
+FS-10558,Changed,In both files; the value differs.,139,133,79.00,110.60,31.60,FS-10558,FS-10558,2026-03-06,2026-03-06,Beeswax candles,Beeswax candles,South,South,Online,Online,10,14,7.90,7.90,79.00,110.60
+FS-10459,Changed,In both files; the value differs.,40,37,94.80,63.20,-31.60,FS-10459,FS-10459,2026-02-15,2026-02-15,Beeswax candles,Beeswax candles,East,East,Online,Online,12,8,7.90,7.90,94.80,63.20
+FS-10563,Changed,In both files; the value differs.,144,138,384.00,354.00,-30.00,FS-10563,FS-10563,2026-03-07,2026-03-07,Oak serving board,Oak serving board,East,East,Trade account,Trade account,12,12,32.00,29.50,384.00,354.00
+FS-10453,Moved,In both files; region differs.,34,31,340.80,340.80,0.00,FS-10453,FS-10453,2026-02-14,2026-02-14,Glass storage jars,Glass storage jars,East,North,Online,Online,24,24,14.20,14.20,340.80,340.80
+FS-10542,Moved,In both files; region differs.,123,116,117.00,117.00,0.00,FS-10542,FS-10542,2026-03-03,2026-03-03,Linen tea towels,Linen tea towels,North,West,Trade account,Trade account,12,12,9.75,9.75,117.00,117.00
+FS-10546,Moved,In both files; region differs.,127,120,172.80,172.80,0.00,FS-10546,FS-10546,2026-03-03,2026-03-03,Ceramic planter,Ceramic planter,East,North,Online,Online,8,8,21.60,21.60,172.80,172.80

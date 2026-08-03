@@ -1,0 +1,189 @@
+order_id,order_date,product,sales_region,channel,units,unit_price,revenue
+FS-10421,2026-02-09,Stoneware mug set,South,Trade account,24,18.50,444.00
+FS-10422,2026-02-09,Oak serving board,West,Phone,10,32.00,320.00
+FS-10423,2026-02-09,Ceramic planter,West,Trade account,6,21.60,129.60
+FS-10424,2026-02-09,Oak serving board,North,Trade account,6,32.00,192.00
+FS-10425,2026-02-09,Ceramic planter,South,Online,6,21.60,129.60
+FS-10426,2026-02-09,Glass storage jars,North,Online,24,14.20,340.80
+FS-10429,2026-02-10,Oak serving board,South,Online,20,32.00,640.00
+FS-10430,2026-02-10,Ceramic planter,East,Trade account,6,21.60,129.60
+FS-10431,2026-02-10,Linen tea towels,East,Trade account,24,9.75,234.00
+FS-10432,2026-02-11,Oak serving board,West,Online,20,32.00,640.00
+FS-10433,2026-02-11,Oak serving board,West,Trade account,8,32.00,256.00
+FS-10434,2026-02-11,Linen tea towels,South,Trade account,8,9.75,78.00
+FS-10435,2026-02-11,Stoneware mug set,South,Trade account,24,18.50,444.00
+FS-10436,2026-02-11,Ceramic planter,West,Phone,12,21.60,259.20
+FS-10437,2026-02-11,Stoneware mug set,West,Online,10,18.50,185.00
+FS-10438,2026-02-12,Linen tea towels,North,Trade account,4,9.75,39.00
+FS-10439,2026-02-12,Ceramic planter,West,Trade account,10,21.60,216.00
+FS-10441,2026-02-12,Oak serving board,West,Online,4,32.00,128.00
+FS-10442,2026-02-12,Glass storage jars,South,Trade account,12,14.20,170.40
+FS-10443,2026-02-13,Stoneware mug set,South,Trade account,26,18.50,481.00
+FS-10444,2026-02-13,Glass storage jars,South,Trade account,12,14.20,170.40
+FS-10445,2026-02-13,Glass storage jars,East,Online,6,14.20,85.20
+FS-10446,2026-02-13,Linen tea towels,South,Trade account,12,9.75,117.00
+FS-10447,2026-02-13,Beeswax candles,East,Phone,20,7.90,158.00
+FS-10448,2026-02-13,Beeswax candles,South,Online,12,7.90,94.80
+FS-10449,2026-02-14,Stoneware mug set,South,Trade account,10,18.50,185.00
+FS-10450,2026-02-14,Beeswax candles,East,Trade account,4,7.90,31.60
+FS-10451,2026-02-14,Linen tea towels,East,Trade account,16,9.75,156.00
+FS-10452,2026-02-14,Glass storage jars,South,Trade account,6,14.20,85.20
+FS-10453,2026-02-14,Glass storage jars,North,Online,24,14.20,340.80
+FS-10454,2026-02-15,Stoneware mug set,East,Phone,12,18.50,222.00
+FS-10455,2026-02-15,Beeswax candles,East,Trade account,16,7.90,126.40
+FS-10456,2026-02-15,Oak serving board,East,Trade account,10,32.00,320.00
+FS-10457,2026-02-15,Enamel saucepan,South,Trade account,4,27.40,109.60
+FS-10458,2026-02-15,Glass storage jars,West,Trade account,16,14.20,227.20
+FS-10459,2026-02-15,Beeswax candles,East,Online,8,7.90,63.20
+FS-10460,2026-02-16,Linen tea towels,South,Online,16,9.75,156.00
+FS-10461,2026-02-16,Beeswax candles,East,Trade account,12,7.90,94.80
+FS-10462,2026-02-16,Beeswax candles,South,Phone,4,7.90,31.60
+FS-10463,2026-02-16,Stoneware mug set,East,Online,8,18.50,148.00
+FS-10464,2026-02-16,Ceramic planter,East,Online,16,21.60,345.60
+FS-10465,2026-02-17,Enamel saucepan,East,Trade account,24,27.40,657.60
+FS-10466,2026-02-17,Enamel saucepan,East,Online,10,27.40,274.00
+FS-10467,2026-02-17,Enamel saucepan,West,Trade account,12,27.40,328.80
+FS-10468,2026-02-17,Stoneware mug set,West,Trade account,10,18.50,185.00
+FS-10469,2026-02-17,Beeswax candles,East,Trade account,8,7.90,63.20
+FS-10470,2026-02-17,Beeswax candles,West,Trade account,12,7.90,94.80
+FS-10471,2026-02-18,Enamel saucepan,East,Trade account,10,27.40,274.00
+FS-10472,2026-02-18,Beeswax candles,South,Online,12,7.90,94.80
+FS-10473,2026-02-18,Wool throw,South,Trade account,12,64.00,768.00
+FS-10474,2026-02-18,Beeswax candles,East,Online,12,7.90,94.80
+FS-10475,2026-02-18,Oak serving board,East,Trade account,12,32.00,384.00
+FS-10476,2026-02-19,Glass storage jars,North,Trade account,24,14.20,340.80
+FS-10478,2026-02-19,Linen tea towels,East,Trade account,10,9.75,97.50
+FS-10479,2026-02-19,Glass storage jars,West,Trade account,12,14.20,170.40
+FS-10480,2026-02-19,Ceramic planter,South,Trade account,12,21.60,259.20
+FS-10481,2026-02-20,Ceramic planter,North,Trade account,12,21.60,259.20
+FS-10482,2026-02-20,Glass storage jars,West,Trade account,10,14.20,142.00
+FS-10484,2026-02-20,Ceramic planter,North,Trade account,6,21.60,129.60
+FS-10485,2026-02-20,Stoneware mug set,North,Online,6,18.50,111.00
+FS-10486,2026-02-20,Enamel saucepan,West,Trade account,4,27.40,109.60
+FS-10487,2026-02-21,Stoneware mug set,South,Online,16,18.50,296.00
+FS-10488,2026-02-21,Beeswax candles,North,Trade account,6,7.90,47.40
+FS-10489,2026-02-21,Linen tea towels,East,Trade account,10,9.75,97.50
+FS-10490,2026-02-21,Stoneware mug set,East,Trade account,8,18.50,148.00
+FS-10491,2026-02-21,Ceramic planter,West,Trade account,6,21.60,129.60
+FS-10492,2026-02-22,Linen tea towels,East,Phone,20,9.75,195.00
+FS-10493,2026-02-22,Glass storage jars,East,Trade account,12,14.20,170.40
+FS-10494,2026-02-22,Stoneware mug set,South,Online,10,18.50,185.00
+FS-10495,2026-02-22,Oak serving board,East,Trade account,8,32.00,256.00
+FS-10496,2026-02-22,Stoneware mug set,West,Trade account,6,18.50,111.00
+FS-10497,2026-02-22,Beeswax candles,West,Phone,4,7.90,31.60
+FS-10498,2026-02-23,Glass storage jars,East,Trade account,16,14.20,227.20
+FS-10499,2026-02-23,Beeswax candles,West,Trade account,20,7.90,158.00
+FS-10500,2026-02-23,Linen tea towels,East,Online,12,9.75,117.00
+FS-10501,2026-02-23,Beeswax candles,South,Trade account,6,7.90,47.40
+FS-10502,2026-02-23,Glass storage jars,East,Trade account,8,14.20,113.60
+FS-10503,2026-02-24,Stoneware mug set,North,Trade account,12,18.50,222.00
+FS-10504,2026-02-24,Beeswax candles,West,Online,12,7.90,94.80
+FS-10505,2026-02-24,Wool throw,North,Online,6,64.00,384.00
+FS-10506,2026-02-24,Stoneware mug set,East,Trade account,6,18.50,111.00
+FS-10507,2026-02-24,Oak serving board,East,Trade account,8,32.00,256.00
+FS-10508,2026-02-24,Stoneware mug set,South,Trade account,16,18.50,296.00
+FS-10509,2026-02-25,Glass storage jars,North,Phone,24,14.20,340.80
+FS-10510,2026-02-25,Linen tea towels,East,Trade account,8,9.75,78.00
+FS-10512,2026-02-25,Glass storage jars,North,Online,6,14.20,85.20
+FS-10513,2026-02-25,Enamel saucepan,East,Phone,12,27.40,328.80
+FS-10514,2026-02-26,Beeswax candles,South,Trade account,20,7.90,158.00
+FS-10515,2026-02-26,Beeswax candles,East,Trade account,24,7.90,189.60
+FS-10516,2026-02-26,Beeswax candles,North,Phone,10,7.90,79.00
+FS-10517,2026-02-26,Ceramic planter,North,Trade account,12,21.60,259.20
+FS-10518,2026-02-26,Stoneware mug set,West,Trade account,20,18.50,370.00
+FS-10519,2026-02-26,Enamel saucepan,East,Trade account,10,27.40,274.00
+FS-10520,2026-02-27,Glass storage jars,West,Online,12,14.20,170.40
+FS-10521,2026-02-27,Wool throw,West,Trade account,4,64.00,256.00
+FS-10522,2026-02-27,Oak serving board,South,Trade account,12,32.00,384.00
+FS-10523,2026-02-27,Beeswax candles,East,Online,24,7.90,189.60
+FS-10524,2026-02-27,Stoneware mug set,East,Trade account,6,18.50,111.00
+FS-10525,2026-02-28,Beeswax candles,North,Trade account,20,7.90,158.00
+FS-10526,2026-02-28,Stoneware mug set,North,Online,20,18.50,370.00
+FS-10528,2026-02-28,Beeswax candles,East,Trade account,16,7.90,126.40
+FS-10529,2026-02-28,Beeswax candles,South,Trade account,6,7.90,47.40
+FS-10530,2026-02-28,Ceramic planter,West,Online,20,21.60,432.00
+FS-10531,2026-03-01,Enamel saucepan,North,Trade account,4,27.40,109.60
+FS-10532,2026-03-01,Glass storage jars,West,Trade account,8,14.20,113.60
+FS-10533,2026-03-01,Beeswax candles,West,Trade account,12,7.90,94.80
+FS-10534,2026-03-01,Linen tea towels,South,Phone,20,9.75,195.00
+FS-10535,2026-03-01,Wool throw,North,Trade account,8,64.00,512.00
+FS-10536,2026-03-02,Stoneware mug set,South,Trade account,24,18.50,444.00
+FS-10537,2026-03-02,Glass storage jars,East,Phone,24,14.20,340.80
+FS-10538,2026-03-02,Glass storage jars,North,Trade account,4,14.20,56.80
+FS-10539,2026-03-02,Oak serving board,East,Online,4,32.00,128.00
+FS-10540,2026-03-02,Ceramic planter,West,Trade account,8,21.60,172.80
+FS-10541,2026-03-03,Beeswax candles,North,Trade account,14,7.90,110.60
+FS-10542,2026-03-03,Linen tea towels,West,Trade account,12,9.75,117.00
+FS-10543,2026-03-03,Enamel saucepan,South,Online,10,27.40,274.00
+FS-10544,2026-03-03,Enamel saucepan,East,Trade account,10,27.40,274.00
+FS-10545,2026-03-03,Enamel saucepan,North,Online,24,27.40,657.60
+FS-10546,2026-03-03,Ceramic planter,North,Online,8,21.60,172.80
+FS-10547,2026-03-04,Stoneware mug set,North,Online,10,18.50,185.00
+FS-10548,2026-03-04,Enamel saucepan,West,Online,16,27.40,438.40
+FS-10549,2026-03-04,Beeswax candles,East,Trade account,16,7.90,126.40
+FS-10550,2026-03-04,Beeswax candles,North,Trade account,12,7.90,94.80
+FS-10551,2026-03-04,Enamel saucepan,West,Trade account,12,27.40,328.80
+FS-10552,2026-03-05,Ceramic planter,South,Trade account,10,21.60,216.00
+FS-10553,2026-03-05,Enamel saucepan,South,Trade account,4,27.40,109.60
+FS-10553,2026-03-05,Enamel saucepan,South,Trade account,4,27.40,109.60
+FS-10554,2026-03-05,Wool throw,North,Trade account,24,64.00,1536.00
+FS-10555,2026-03-05,Glass storage jars,East,Phone,12,14.20,170.40
+FS-10556,2026-03-05,Glass storage jars,East,Trade account,6,14.20,85.20
+FS-10557,2026-03-05,Stoneware mug set,North,Trade account,4,18.50,74.00
+FS-10558,2026-03-06,Beeswax candles,South,Online,14,7.90,110.60
+FS-10559,2026-03-06,Wool throw,West,Trade account,6,64.00,384.00
+FS-10560,2026-03-06,Linen tea towels,North,Phone,12,9.75,117.00
+FS-10561,2026-03-06,Linen tea towels,East,Trade account,8,9.75,78.00
+FS-10562,2026-03-06,Beeswax candles,North,Trade account,16,7.90,126.40
+FS-10563,2026-03-07,Oak serving board,East,Trade account,12,29.50,354.00
+FS-10564,2026-03-07,Oak serving board,South,Online,12,32.00,384.00
+FS-10565,2026-03-07,Oak serving board,South,Trade account,8,32.00,256.00
+FS-10566,2026-03-07,Ceramic planter,South,Trade account,16,21.60,345.60
+FS-10567,2026-03-07,Beeswax candles,South,Online,12,7.90,94.80
+FS-10568,2026-03-07,Enamel saucepan,North,Trade account,16,27.40,438.40
+FS-10569,2026-03-08,Linen tea towels,South,Trade account,16,9.75,156.00
+FS-10570,2026-03-08,Glass storage jars,South,Online,20,14.20,284.00
+FS-10571,2026-03-08,Enamel saucepan,East,Online,6,27.40,164.40
+FS-10572,2026-03-08,Stoneware mug set,North,Phone,12,18.50,222.00
+FS-10573,2026-03-08,Enamel saucepan,South,Trade account,24,27.40,657.60
+FS-10574,2026-03-09,Beeswax candles,East,Trade account,6,7.90,47.40
+FS-10575,2026-03-09,Stoneware mug set,East,Trade account,20,18.50,370.00
+FS-10576,2026-03-09,Ceramic planter,North,Trade account,24,21.60,518.40
+FS-10578,2026-03-09,Ceramic planter,West,Trade account,6,21.60,129.60
+FS-10579,2026-03-09,Wool throw,East,Trade account,6,64.00,384.00
+FS-10581,2026-03-10,Glass storage jars,North,Trade account,24,14.20,340.80
+FS-10583,2026-03-10,Enamel saucepan,South,Phone,12,27.40,328.80
+FS-10584,2026-03-10,Ceramic planter,West,Online,24,21.60,518.40
+FS-10585,2026-03-11,Beeswax candles,North,Trade account,12,7.90,94.80
+FS-10586,2026-03-11,Enamel saucepan,East,Online,6,27.40,164.40
+FS-10587,2026-03-11,Glass storage jars,South,Trade account,8,14.20,113.60
+FS-10588,2026-03-11,Stoneware mug set,East,Trade account,20,18.50,370.00
+FS-10589,2026-03-11,Wool throw,East,Trade account,24,64.00,1536.00
+FS-10590,2026-03-11,Stoneware mug set,West,Online,12,18.50,222.00
+FS-10591,2026-03-12,Linen tea towels,West,Trade account,12,9.75,117.00
+FS-10592,2026-03-12,Beeswax candles,West,Online,12,7.90,94.80
+FS-10593,2026-03-12,Enamel saucepan,West,Trade account,6,27.40,164.40
+FS-10594,2026-03-12,Glass storage jars,North,Trade account,24,14.20,340.80
+FS-10595,2026-03-12,Stoneware mug set,West,Trade account,24,18.50,444.00
+FS-10596,2026-03-13,Oak serving board,West,Phone,24,32.00,768.00
+FS-10597,2026-03-13,Glass storage jars,West,Trade account,20,14.20,284.00
+FS-10598,2026-03-13,Beeswax candles,North,Trade account,24,7.90,189.60
+FS-10599,2026-03-13,Beeswax candles,East,Trade account,12,7.90,94.80
+FS-10600,2026-03-13,Enamel saucepan,South,Trade account,10,27.40,274.00
+FS-10601,2026-03-15,Beeswax candles,North,Online,16,7.90,126.40
+FS-10602,2026-03-15,Enamel saucepan,West,Online,10,27.40,274.00
+FS-10603,2026-03-15,Glass storage jars,West,Trade account,8,14.20,113.60
+FS-10604,2026-03-15,Enamel saucepan,North,Trade account,8,27.40,219.20
+FS-10605,2026-03-16,Oak serving board,South,Trade account,10,32.00,320.00
+FS-10606,2026-03-16,Linen tea towels,West,Phone,16,9.75,156.00
+FS-10607,2026-03-16,Stoneware mug set,North,Trade account,24,18.50,444.00
+FS-10608,2026-03-16,Stoneware mug set,South,Phone,12,18.50,222.00
+FS-10609,2026-03-17,Ceramic planter,East,Trade account,20,21.60,432.00
+FS-10610,2026-03-17,Oak serving board,South,Online,16,32.00,512.00
+FS-10611,2026-03-17,Stoneware mug set,South,Trade account,20,18.50,370.00
+FS-10612,2026-03-17,Enamel saucepan,East,Trade account,8,27.40,219.20
+FS-10613,2026-03-18,Linen tea towels,West,Online,24,9.75,234.00
+FS-10614,2026-03-18,Enamel saucepan,West,Online,24,27.40,657.60
+FS-10615,2026-03-18,Glass storage jars,North,Online,20,14.20,284.00
+FS-10616,2026-03-18,Ceramic planter,East,Trade account,8,21.60,172.80
+FS-10617,2026-03-19,Ceramic planter,East,Trade account,8,21.60,172.80

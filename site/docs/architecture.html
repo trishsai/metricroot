@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works, Metricroot</title><meta name="description" content="How it works for Metricroot.">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml"><link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../style.css"></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="nav wrap">
+  <a class="brand" href="../index.html" aria-label="Metricroot, home">
+    <svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" fill="none" stroke-width="8"><path stroke="currentColor" d="M10 32V19a9 9 0 0 1 9-9h26a9 9 0 0 1 9 9v9M32 10v34"/><path class="tip" d="M54 33v23"/></svg>
+    <span>Metricroot</span>
+  </a>
+  <nav aria-label="Main"><a href="user-guide.html">Guide</a><a class="wide" href="architecture.html">How it works</a><a href="https://github.com/trishsai/metricroot">Source</a></nav>
+</header>
+<div class="doc wrap"><nav aria-label="Documentation"><a href="user-guide.html">User guide</a><a href="architecture.html" aria-current=page>How it works</a><a href="performance.html">Measured sizes</a><a href="packaging.html">Install and build</a></nav><main id="main"><article><h1 id="how-it-works">How it works</h1>
+<p>Metricroot is an evidence tool. It says which rows account for a change in a total. It never claims a business cause. Its wording is "account for" and "records behind".</p>
+<p>The app is local. It has no account and no telemetry, and it makes no network requests. The <strong>Help</strong> menu opens the user guide and the licences from files inside the app, in your browser. DuckDB is opened with extension installing and loading turned off.</p>
+<h2 id="components">Components</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Path under <code>app/src/metricroot/</code></th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Engine</td>
+<td><code>engine/</code></td>
+<td>Python and DuckDB. Reading, comparing, checks, verdict, exports, storage, command line. No Qt</td>
+</tr>
+<tr>
+<td>Bridge</td>
+<td><code>bridge/</code></td>
+<td>Qt objects and worker threads. QML sees one object, <code>app</code></td>
+</tr>
+<tr>
+<td>Interface</td>
+<td><code>qml/</code></td>
+<td>Qt Quick screens</td>
+</tr>
+<tr>
+<td>Assets</td>
+<td><code>assets/</code></td>
+<td>Fonts, icons, report style sheet</td>
+</tr>
+<tr>
+<td>Sample</td>
+<td><code>sample/</code></td>
+<td>Made-up data, its generator and expected answers</td>
+</tr>
+</tbody>
+</table></div>
+<p>The names the QML relies on in <code>app</code>, <code>app.setup</code>, <code>app.result</code> and <code>app.result.evidence</code> are listed in <code>app/tests/test_bridge.py</code>. Numbers cross the bridge twice: as a floating point number for drawing, and as exact formatted text for reading.</p>
+<h2 id="data-flow">Data flow</h2>
+<ol>
+<li><strong>Import.</strong> The file is copied byte for byte and the copy is named by its SHA-256. The copy is made read-only. The file type is judged from its content first and its name second.</li>
+<li><strong>Read.</strong> Each file is loaded into its own DuckDB database. Values are kept as text so Metricroot decides what parses. Each row keeps its place in the source file.</li>
+<li><strong>Profile.</strong> Each column gets a type, blank count, distinct count and samples.</li>
+<li><strong>Suggest.</strong> Columns are paired by name, then by likeness of name and values. A key, measure and categories are suggested only where the evidence is good.</li>
+<li><strong>Preflight.</strong> The data checks run in the background as choices change.</li>
+<li><strong>Compare.</strong> Each side is prepared on its own: key, measure, categories and whether each row meets the filters. Then records are classified, totals added, categories broken down, checks run and the verdict decided.</li>
+<li><strong>Save.</strong> The result goes to <code>analysis.duckdb</code> and <code>manifest.json</code>.</li>
+<li><strong>Show and export.</strong> The app, the report, the CSV files and the command line read the same analysis through <code>engine/explore.py</code>, so they show the same records and words.</li>
+</ol>
+<h2 id="storage-and-manifest">Storage and manifest</h2>
+<pre><code class="language-text">settings.json
+staging/                                  files being set up, cleared on exit
+comparisons/&lt;id&gt;/comparison.json          name, saved configuration, list of runs
+comparisons/&lt;id&gt;/snapshots/&lt;sha256&gt;.&lt;ext&gt; read-only copies of the files
+comparisons/&lt;id&gt;/runs/&lt;run id&gt;/manifest.json
+comparisons/&lt;id&gt;/runs/&lt;run id&gt;/analysis.duckdb
+</code></pre>
+<p>The environment variable <code>METRICROOT_HOME</code> moves this folder. JSON files are written to a temporary file and then renamed. <code>analysis.duckdb</code> can be rebuilt from the manifest and the stored copies, and the app does so if it is missing.</p>
+<p>A manifest holds:</p>
+<ul>
+<li>ids, name, time, app, engine and DuckDB versions</li>
+<li>for each file: name without folders, fingerprint, size, format, encoding, delimiter, sheet, header row, row count, import time and columns</li>
+<li>configuration: column pairs, key, measure, categories, filters, number style and tolerance</li>
+<li>results: totals, row counts, kinds of change, category checks, data checks, verdict, number styles read and decimal places</li>
+</ul>
+<p>The command line <code>rerun</code> checks the fingerprints, runs the comparison again from the manifest, and compares totals, row counts, kinds of change, checks, verdict, category results, number styles and decimal places. See the <a href="https://github.com/trishsai/metricroot/blob/main/docs/example/README.md">example</a>.</p>
+<p>Command line exit status: 0 for <strong>Totals reconcile</strong> or <strong>Read with care</strong>, 1 for <strong>Do not rely on this</strong> or a rerun that differs, 2 if the comparison could not run.</p>
+<h2 id="reading-rules">Reading rules</h2>
+<p><strong>Row numbers.</strong> CSV and .xlsx use spreadsheet row numbers, with the header normally in row 1. Parquet uses the record number from 1. A CSV record that spans several lines has one number.</p>
+<p><strong>Encodings.</strong> UTF-8, UTF-8 with BOM and UTF-16, with Windows-1252 or Latin-1 as a fallback that raises a check.</p>
+<p><strong>Rejected lines</strong> are counted, kept for viewing, and left out of both totals. A field over 1 MiB rejects its line.</p>
+<p><strong>Empty data.</strong> A file with column names and no rows is refused. It is not read as "everything removed".</p>
+<h3 id="why-csv-uses-pythons-csv-module">Why CSV uses Python's csv module</h3>
+<p>Python's <code>csv</code> module, in strict mode, gives record numbers, rejected lines and the data in one pass. The accepted rows are written to a clean file that DuckDB then loads with fixed settings.</p>
+<h3 id="why-xlsx-uses-openpyxl">Why .xlsx uses openpyxl</h3>
+<p>DuckDB's excel extension was tried with DuckDB 2.0.1 and set aside:</p>
+<ul>
+<li>with title rows above the header it returned no rows</li>
+<li>a formula saved without a value looked the same as an empty cell</li>
+<li>dates arrived as serial numbers, and an error cell could not be told from text</li>
+</ul>
+<p>openpyxl is about five times slower. That is the price paid for correct reading. No DuckDB extension is needed.</p>
+<h2 id="numbers-and-keys">Numbers and keys</h2>
+<p><strong>Exact decimals.</strong> The measure becomes <code>DECIMAL(38,10)</code> and is added as a decimal, so totals do not drift as floating point sums do. More than 10 decimal places are rounded half away from zero, with a note. Values of 10^21 or more are unreadable, as are NaN and infinity. A blank adds 0.</p>
+<p><strong>Null words.</strong> For numbers and dates: blank, <code>null</code>, <code>n/a</code>, <code>na</code>, <code>-</code>, <code>--</code>, dashes, <code>nan</code>, <code>none</code>, <code>nil</code>, <code>\N</code>. For keys the list is shorter (blank, <code>null</code>, <code>\N</code>, <code>n/a</code> and spreadsheet errors), so a real key such as <code>NA</code> or <code>-</code> survives.</p>
+<p><strong>Number style.</strong> With automatic detection, evidence in the column decides, then evidence in the other file. Failing that, <code>1,234</code> means thousands. <code>1.234</code> means a decimal point unless the delimiter is a semicolon.</p>
+<p><strong>Keys</strong> are trimmed text. A key of several columns is length-prefixed internally, so ("a", "bc") and ("ab", "c") stay different. Numbers that come from .xlsx or Parquet as <code>1001.0</code> match <code>1001</code>. In a CSV, <code>1001.0</code> is different text from <code>1001</code>.</p>
+<h2 id="classification">Classification</h2>
+<p>Every row, or pair of rows with the same key, gets exactly one class. The first rule that applies wins:</p>
+<ol>
+<li>Outside the filters on every side it has: excluded.</li>
+<li>Key repeated in either file, or blank: uncertain, row by row.</li>
+<li>Measure unreadable on a side that meets the filters: uncertain.</li>
+<li>Only in the later file: new. Only in the earlier file: removed.</li>
+<li>Meets the filters on one side only: left filter or entered filter.</li>
+<li>A category differs: moved.</li>
+<li>The measure differs: changed.</li>
+<li>Otherwise: unchanged.</li>
+</ol>
+<p>A record's effect is its later value if it meets the filters, minus its earlier value if it meets them. A move from blank to 0 has no effect and is noted, not counted as a change.</p>
+<h2 id="the-reconciliation-identity">The reconciliation identity</h2>
+<pre><code class="language-text">later total = earlier total
+            + new + removed + changed + moved
+            + entered filter + left filter + uncertain
+            + unexplained
+</code></pre>
+<p>The two totals are added up <strong>from each file's own rows</strong>, not from the matched table. If matching dropped or doubled a row, a total built from the matched table would agree with itself and hide the fault. Because the totals are separate, the check can fail. A second check confirms that every source row is in exactly one record. <strong>Unexplained</strong> is always reported and never folded into another line. The default tolerance is 0.000001.</p>
+<h2 id="categories">Categories</h2>
+<p>For each category column and value:</p>
+<pre><code class="language-text">later sum - earlier sum = new + removed + changed + moved in + moved out
+                        + entered filter + left filter + uncertain
+</code></pre>
+<p>The sums on the left come from each file on its own. A record moved because of another column counts as changed in this one if its measure differs. Over all values, the changes add to the total change. Both rules are checked.</p>
+<p><strong>Identity of a value.</strong> Values are compared exactly, so <code>North</code> and <code>north</code> are two values and raise a check. A value is blank only if it is empty or spaces. Blank is shown as "(blank)", and the literal text "(blank)" is shown as “(blank)” (text). The 40 values with the largest change are listed and the rest are combined.</p>
+<h2 id="verdict-rules">Verdict rules</h2>
+<p>The rules are in one place, <code>engine/verdict.py</code>, and printed in every report.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Verdict</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Do not rely on this</td>
+<td>Any critical check, or unexplained above the tolerance</td>
+</tr>
+<tr>
+<td>Read with care</td>
+<td>Otherwise, any caution check, or any uncertain record</td>
+</tr>
+<tr>
+<td>Totals reconcile</td>
+<td>Otherwise</td>
+</tr>
+</tbody>
+</table></div>
+<p>Information checks, new records and removed records do not lower the verdict.</p>
+<p>Severity depends on size for some checks. Rejected lines are critical above 5% of lines. Unreadable values are critical above 20% of rows. Repeated or blank keys are critical above half the rows. Fewer than 5% of keys in common is critical, fewer than 20% a caution. A constant factor that is a power of ten is critical, and another constant factor a caution.</p>
+<h2 id="threading">Threading</h2>
+<p>Slow work runs off the interface thread: a pool of four workers, plus one serial thread for work that shares a database connection. Starting a new job of the same kind cancels the old one and drops its result. Cancel interrupts DuckDB. Each export opens its own connection.</p>
+<p>The evidence table loads 200 rows at a time and keeps a limited number of blocks, so large results are not held in memory whole. Each database is limited to a quarter of the machine's memory, between 1 and 4 GiB, and can spill to disk.</p>
+<h2 id="testing">Testing</h2>
+<p>From <code>app/</code>, run <code>python -m pytest</code>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>test_sample.py</code></td>
+<td>The sample against answers computed with plain Python, without the engine</td>
+</tr>
+<tr>
+<td><code>test_property.py</code></td>
+<td>Random small datasets against a simple decimal implementation</td>
+</tr>
+<tr>
+<td><code>test_numbers.py</code></td>
+<td>Number parsing</td>
+</tr>
+<tr>
+<td><code>test_filters.py</code></td>
+<td>Every filter condition</td>
+</tr>
+<tr>
+<td><code>test_formats.py</code></td>
+<td>The same data as CSV, Parquet and .xlsx gives the same answers</td>
+</tr>
+<tr>
+<td><code>test_hostile.py</code></td>
+<td>Broken and awkward files</td>
+</tr>
+<tr>
+<td><code>test_overlap.py</code></td>
+<td>Files that share few keys</td>
+</tr>
+<tr>
+<td><code>test_bridge.py</code></td>
+<td>The Qt objects, driven as the interface drives them</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>tests/perf.py</code> is a timing script, not a test. See <a href="performance.html">measured sizes</a>.</p>
+<h2 id="rules-for-working-on-the-code">Rules for working on the code</h2>
+<ul>
+<li>The engine imports no Qt.</li>
+<li>No machine paths, user names, email addresses or secrets in source files.</li>
+<li>On an ExFAT drive, keep virtual environments and builds on the internal disk, set <code>PYTHONPYCACHEPREFIX</code> outside the drive, and ignore the <code>._</code> files.</li>
+</ul></article></main></div></body></html>

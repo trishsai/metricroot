@@ -1,0 +1,16 @@
+﻿column,value,is_blank,earlier,later,change,records,new,removed,changed,moved_in,moved_out,entered_filter,left_filter,uncertain
+product,Wool throw,no,9984,5760,-4224,6,0,-4224,0,0,0,0,0,0
+product,Stoneware mug set,no,6623,7992,1369,4,1036,0,333,0,0,0,0,0
+product,Enamel saucepan,no,6904.8,8220,1315.2,8,1370,0,-164.4,0,0,0,0,109.6
+product,Ceramic planter,no,4752,5529.6,777.6,3,777.6,0,0,0,0,0,0,0
+product,Oak serving board,no,6080,6498,418,5,832,-384,-30,0,0,0,0,0
+product,Linen tea towels,no,2125.5,2535,409.5,4,390,-58.5,78,0,0,0,0,0
+product,Glass storage jars,no,5538,5708.4,170.4,3,397.6,-227.2,0,0,0,0,0,0
+product,Beeswax candles,no,3570.8,3681.4,110.6,5,126.4,0,-15.8,0,0,0,0,0
+region,North,no,9787.5,10669.8,882.3,10,1073.6,-698.5,0,624.2,-117,0,0,0
+region,East,no,13270.4,12633.2,-637.2,12,996.8,-768,-289.2,0,-576.8,0,0,0
+region,South,no,11500.6,11649.6,149,14,1424,-1827.2,442.6,0,0,0,0,109.6
+region,West,no,11019.6,10971.8,-47.8,9,1435.2,-1600,0,117,0,0,0,0
+channel,Trade account,no,28805.6,29261.6,456,21,2463.6,-2240,122.8,0,0,0,0,109.6
+channel,Phone,no,4670,4486,-184,4,378,-640,78,0,0,0,0,0
+channel,Online,no,12102.5,12176.8,74.3,13,2088,-2013.7,0,0,0,0,0,0
