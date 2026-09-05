@@ -1,9 +1,9 @@
 {
   "format": 1,
-  "comparisonId": "d03a532e522c",
-  "runId": "491c5482c0d3",
+  "comparisonId": "ed6b376be611",
+  "runId": "eb89f0ae8261",
   "name": "Fernhill Supply (fictional)",
-  "createdAt": "2026-12-25T11:34:08Z",
+  "createdAt": "2026-12-25T11:58:46Z",
   "files": {
     "earlier": {
       "fileName": "fernhill-orders-week-11.csv",
@@ -16,7 +16,7 @@
       "sheet": "",
       "headerRow": 1,
       "rowCount": 180,
-      "importedAt": "2026-12-25T11:34:03Z",
+      "importedAt": "2026-12-25T11:58:46Z",
       "schema": [
         {
           "name": "order_id",
@@ -87,7 +87,7 @@
       "sheet": "",
       "headerRow": 1,
       "rowCount": 188,
-      "importedAt": "2026-12-25T11:34:05Z",
+      "importedAt": "2026-12-25T11:58:46Z",
       "schema": [
         {
           "name": "order_id",

@@ -191,7 +191,9 @@ def main(folder: Path = FOLDER) -> dict:
     write(folder / "fernhill-orders-week-11.csv", earlier)
     write(folder / "fernhill-orders-week-12.csv", later)
     truth = ground_truth(earlier, later)
-    (folder / "expected.json").write_text(json.dumps(truth, indent=2) + "\n", encoding="utf-8")
+    # newline="\n": the same bytes on every platform
+    with open(folder / "expected.json", "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(json.dumps(truth, indent=2) + "\n")
     return truth
 
 

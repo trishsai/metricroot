@@ -19,6 +19,8 @@ h3 { font-size: 15px; margin: 28px 0 8px; }
 p { margin: 0 0 12px; max-width: 72ch; text-wrap: pretty; }
 a { color: inherit; }
 code, .hash { font: 13px/1.5 ui-monospace, "SF Mono", Consolas, monospace; overflow-wrap: anywhere; }
+pre { margin: 0 0 12px; padding: 12px 14px; overflow-x: auto; max-width: 100%; border: 1px solid var(--line); border-radius: 8px; background: var(--ground); }
+pre code { overflow-wrap: normal; white-space: pre; }
 .muted, .meta, small { color: var(--ink2); }
 
 .verdict { border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin: 24px 0; background: var(--ground); }
