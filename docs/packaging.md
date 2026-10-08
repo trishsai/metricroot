@@ -3,7 +3,7 @@
 | Platform | Output | Status |
 |---|---|---|
 | macOS 14.4+, Apple silicon | `Metricroot.app` inside `Metricroot-<version>-macos-arm64.dmg` | Built on macOS 15.6.1. The bundled app passes its smoke test with the sample |
-| Windows x64 | portable `.zip` and Inno Setup `-setup.exe` | **Not produced or tested.** The scripts have never run on Windows |
+| Windows x64 | portable `.zip` and Inno Setup `-setup.exe` | **Not produced.** The 349 tests pass on a GitHub Windows runner, but the packaging scripts have never run and the app window has never been opened on Windows |
 
 Intel Macs are not supported: the build is arm64 only.
 
@@ -153,10 +153,11 @@ setup file after.
 ## Continuous integration
 
 `.github/workflows/build.yml` runs the tests on macOS (arm64) and Windows for
-pushes to `main` and pull requests. A tag such as `v0.1.0` (which must match
-`__version__`), or a manual run, also builds both packages and uploads them as
-workflow artefacts. It does not create a GitHub release, and it signs nothing.
-The workflow has not been run.
+pushes to `main` and pull requests. Both have passed. A manual run (Actions, build,
+Run workflow) also builds the Mac and Windows packages and uploads them as workflow
+artefacts. The packaging jobs have never run. It does not create a GitHub release,
+and it signs nothing. The published Alpha 1 disk image was built on a Mac with
+`app/packaging/build_macos.sh`, not by this workflow.
 
 ## Developer flags
 

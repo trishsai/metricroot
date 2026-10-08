@@ -14,6 +14,7 @@ A local, offline desktop app that compares two versions of a CSV, Parquet or Exc
 [![Release: Alpha 1](https://img.shields.io/badge/release-Alpha%201-1c917d)](https://github.com/trishsai/metricroot/releases/tag/v0.1.0)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-14303e)](LICENSE)
 [![Platform: macOS, Apple silicon](https://img.shields.io/badge/platform-macOS%20%C2%B7%20Apple%20silicon-14303e)](docs/packaging.md)
+[![CI](https://github.com/trishsai/metricroot/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/trishsai/metricroot/actions/workflows/build.yml)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-14303e)](app/pyproject.toml)
 
 [Download](https://github.com/trishsai/metricroot/releases/tag/v0.1.0) ·
@@ -46,8 +47,8 @@ Metricroot 0.1.0 is an early but usable release for Apple silicon Macs. The engi
 | | State |
 |---|---|
 | **Works now** | CSV, TSV, Parquet and .xlsx files. Sum or count of records, filters, category breakdown, data checks and a verdict, evidence rows with record details, HTML report and CSV export, saved setups, rerun on new files, light and dark mode, reduced motion, keyboard use |
-| **Tested** | 349 automated tests. Real public files up to 50 MB (Parquet), 12.8 MB (CSV) and 7.6 MB (.xlsx). Generated pairs of up to 5 million rows. See [measured sizes](docs/performance.md) |
-| **Not done** | **Windows**: the build scripts exist but have never run on Windows. **Notarisation**: the Mac app is signed ad hoc, so macOS asks you to allow it on first launch. **Intel Macs**. Averages and ratios. Live database connections. Tracing spreadsheet formulas. Old `.xls` files. PDF export (print the HTML report instead) |
+| **Tested** | 349 automated tests, run on macOS and on Windows by GitHub Actions. Real public files up to 50 MB (Parquet), 12.8 MB (CSV) and 7.6 MB (.xlsx). Generated pairs of up to 5 million rows. See [measured sizes](docs/performance.md) |
+| **Not done** | **Windows**: the tests pass there, but the build scripts have never run and the app window has never been opened on Windows. **Notarisation**: the Mac app is signed ad hoc, so macOS asks you to allow it on first launch. **Intel Macs**. Averages and ratios. Live database connections. Tracing spreadsheet formulas. Old `.xls` files. PDF export (print the HTML report instead) |
 | **Next** | Test and publish a Windows build. Sign and notarise the Mac app. Averages that are correct for groups of records. A `.xlsx` reader that is faster on big workbooks |
 
 ## Features
@@ -75,7 +76,7 @@ Metricroot 0.1.0 is an early but usable release for Apple silicon Macs. The engi
 
 The first launch can take a few seconds while macOS checks the app. It was measured at 3 to 5 s, and 33 s once on a busy machine. Later launches took 1 to 1.5 s.
 
-**Windows:** there is no download. You can [build it on Windows](docs/packaging.md), but that path has never been run, so treat it as untested.
+**Windows:** there is no download. The engine and its tests run on Windows in CI, but nobody has built or opened the app there. You can try [building it](docs/packaging.md); treat that path as untested.
 
 **From source:** see [Run from source](#run-from-source).
 

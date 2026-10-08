@@ -22,6 +22,6 @@ First usable release, for Apple silicon Macs.
 
 ### Known limits
 
-- No Windows build has been run. No Intel build. The Mac app is not notarised.
+- No Windows build has been produced; the tests pass on Windows in CI, but the packaging scripts and the app window have never been run there. No Intel build. The Mac app is not notarised.
 - No averages or ratios. No `.xls`, `.ods`, JSON or database sources. No PDF export.
 - `.xlsx` files are slow to read compared with CSV and Parquet.
